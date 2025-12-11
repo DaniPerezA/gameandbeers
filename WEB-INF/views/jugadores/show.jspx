@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:field="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:page="urn:jsptagdir:/WEB-INF/tags/form" xmlns:spring="http://www.springframework.org/tags" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    
+    <page:show id="ps_com_danipereza_kandasmanager_domain_Jugador" object="${jugadorFoto}" path="/jugadores" z="user-managed">
+    	<image height="150" src="${playerPhotoUri}" width="200" style="float:right;" />
+        <c:if test="${usuarioSession.tipoUsuario eq 'ADMINISTRADOR' }">
+        	<field:display field="email" id="s_com_danipereza_kandasmanager_domain_Jugador_email" object="${jugadorFoto}" z="user-managed"/>
+        	<field:display field="nombre" id="s_com_danipereza_kandasmanager_domain_Jugador_equipo" object="${jugadorFoto.equipo}" z="user-managed"/>
+        </c:if>
+        <field:display field="mote" id="s_com_danipereza_kandasmanager_domain_Jugador_mote" object="${jugadorFoto}" z="user-managed"/>
+        <field:display field="nombre" id="s_com_danipereza_kandasmanager_domain_Jugador_nombre" object="${jugadorFoto}" z="user-managed"/>
+        <field:display field="apellidos" id="s_com_danipereza_kandasmanager_domain_Jugador_apellidos" object="${jugadorFoto}" z="user-managed"/>
+        <field:display field="dorsal" id="s_com_danipereza_kandasmanager_domain_Jugador_dorsal" object="${jugadorFoto}" z="user-managed"/>
+        <field:display field="posicion" id="s_com_danipereza_kandasmanager_domain_Jugador_posicion" object="${jugadorFoto}" z="user-managed"/>
+        <field:display field="superpoder" id="s_com_danipereza_kandasmanager_domain_Jugador_superpoder" object="${jugadorFoto}" z="user-managed"/>
+        
+        <!-- insert images instead of literal booleans -->
+        <b><spring:message code="label_com_danipereza_kandasmanager_domain_jugador_delegado" /> :</b>
+        <c:choose>
+        	<c:when test="${jugadorFoto.delegado}">
+        		<spring:url value="/images/yes.png" var="imgUrl" />
+        	</c:when>
+        	<c:when test="${!jugadorFoto.delegado}">
+        		<spring:url value="/images/no.png" var="imgUrl" />
+        	</c:when>
+        </c:choose>
+        <image src="${imgUrl}" style="margin-right:15px;" />
+        
+        <b><spring:message code="label_com_danipereza_kandasmanager_domain_jugador_hoja"/> :</b>
+        <c:choose>
+        	<c:when test="${jugadorFoto.hoja}">
+        		<spring:url value="/images/yes.png" var="imgUrl" />
+        	</c:when>
+        	<c:when test="${!jugadorFoto.hoja}">
+        		<spring:url value="/images/no.png" var="imgUrl" />
+        	</c:when>
+        </c:choose>
+        <image src="${imgUrl}" style="margin-right:15px;" />
+        
+        <b><spring:message code="label_com_danipereza_kandasmanager_domain_jugador_asisto"/> :</b>
+        <c:choose>
+        	<c:when test="${jugadorFoto.asisto}">
+        		<spring:url value="/images/yes.png" var="imgUrl" />
+        	</c:when>
+        	<c:when test="${!jugadorFoto.asisto}">
+        		<spring:url value="/images/no.png" var="imgUrl" />
+        	</c:when>
+        </c:choose>
+        <image src="${imgUrl}" style="margin-right:15px;" />
+        
+        <b><spring:message code="label_com_danipereza_kandasmanager_domain_jugador_lesionado"/> :</b>
+        <c:choose>
+        	<c:when test="${jugadorFoto.lesionado}">
+        		<spring:url value="/images/yes.png" var="imgUrl" />
+        	</c:when>
+        	<c:when test="${!jugadorFoto.lesionado	}">
+        		<spring:url value="/images/no.png" var="imgUrl" />
+        	</c:when>
+        </c:choose>
+        <image src="${imgUrl}" style="margin-right:15px;" />
+		
+        <!-- Not rendered fields -->
+        <field:display field="password" id="s_com_danipereza_kandasmanager_domain_Jugador_password" object="${jugadorFoto}" render="false" z="user-managed"/>
+		<field:display field="delegado" id="s_com_danipereza_kandasmanager_domain_Jugador_delegado" object="${jugadorFoto}" render="false" z="user-managed"/>
+        <field:display field="hoja" id="s_com_danipereza_kandasmanager_domain_Jugador_hoja" object="${jugadorFoto}" render="false" z="user-managed"/>
+        <field:display field="asisto" id="s_com_danipereza_kandasmanager_domain_Jugador_asisto" object="${jugadorFoto}" render="false" z="user-managed"/>
+        <field:display field="lesionado" id="s_com_danipereza_kandasmanager_domain_Jugador_lesionado" object="${jugadorFoto}" render="false" z="user-managed"/>
+        <field:display field="fotoPath" id="s_com_danipereza_kandasmanager_domain_Jugador_fotoPath" object="${jugadorFoto}" render="false" z="user-managed"/>
+    </page:show>
+    
+    <br/>
+	<c:if test="${not empty equipoSession}" >
+		<spring:url value="/equipos/${equipoSession.id}" var="teamHomeUrl"/>        
+       <p>
+       	<a href="${teamHomeUrl}"><spring:message code="equipo_homeUrl" arguments="${equipoSession.nombre}" /></a>
+       </p>
+    </c:if>
+    <br/>
+        
+</div>

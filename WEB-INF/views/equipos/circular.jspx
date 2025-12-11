@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:field="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:form="urn:jsptagdir:/WEB-INF/tags/form" xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:spring="http://www.springframework.org/tags" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    
+    <form:create submitLabelCode="button_submit" id="fc_com_danipereza_kandasmanager_domain_Equipo_circular" modelAttribute="circular" path="/equipos/${id}/circular" z="user-managed">
+    	<div id="radioButtons">
+	    	<ul>
+		    	<li>
+			    	<input type="radio" name="tipoCircular" value="interna" checked="checked" >
+			    		<spring:message code="circular_to_team" />
+			    	</input>
+		    	</li>
+		    	<li>
+			    	<input type="radio" name="tipoCircular" value="abierta" >
+			    		<spring:message code="circular_to_all" />
+			    	</input>
+		    	</li>
+	    	</ul>
+    	</div>
+		<field:input field="subject" id="c_com_danipereza_kandasmanager_domain_Equipo_circular_subject" required="true" z="user-managed"/>
+	    <field:textarea field="text" id="c_com_danipereza_kandasmanager_domain_Equipo_circular_text" cols="47" rows="20" required="true" z="user-managed"/>
+    </form:create>
+    <br/>
+	<c:if test="${not empty equipoSession}" >
+		<spring:url value="/equipos/${equipoSession.id}" var="teamHomeUrl"/>        
+       <p>
+       	<a href="${teamHomeUrl}"><spring:message code="equipo_homeUrl" arguments="${equipoSession.nombre}" /></a>
+       </p>
+    </c:if>
+    <br/>
+</div>

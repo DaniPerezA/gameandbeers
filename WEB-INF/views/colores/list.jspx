@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:page="urn:jsptagdir:/WEB-INF/tags/form" xmlns:table="urn:jsptagdir:/WEB-INF/tags/form/fields" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    <page:list id="pl_com_danipereza_kandasmanager_domain_Color" items="${colores}" z="user-managed">
+        <table:table data="${colores}" id="l_com_danipereza_kandasmanager_domain_Color" path="/colores" z="user-managed">
+            <table:column id="c_com_danipereza_kandasmanager_domain_Color_nombre" property="nombre" z="7N+lZ2OmJsfV000MpCMI0rxueHw="/>
+        </table:table>
+    </page:list>
+</div>

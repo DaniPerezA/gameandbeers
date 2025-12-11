@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:field="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:form="urn:jsptagdir:/WEB-INF/tags/form" xmlns:jsp="http://java.sun.com/JSP/Page" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    <form:update id="fu_com_danipereza_kandasmanager_domain_Noticia" modelAttribute="noticia" path="/noticias" versionField="none" z="QDTOn2fdwTqNPGG3flxmtd2f2BY=">
+        <field:select field="equipo" id="c_com_danipereza_kandasmanager_domain_Noticia_equipo" itemValue="id" items="${equipos}" path="/equipos" z="user-managed"/>
+        <field:select field="creador" id="c_com_danipereza_kandasmanager_domain_Noticia_creador" itemValue="id" items="${jugadores}" path="/jugadores" z="user-managed"/>
+        <field:datetime dateTimePattern="${noticia_hora_date_format}" field="hora" id="c_com_danipereza_kandasmanager_domain_Noticia_hora" required="true" z="OTZ+ZgXeEgYmMuE5wdjhrco1uZk="/>
+        <field:input field="titulo" id="c_com_danipereza_kandasmanager_domain_Noticia_titulo" z="H8E8Oqbbphg3TV7AZDp0qRvTdYM="/>
+        <field:input field="cuerpo" id="c_com_danipereza_kandasmanager_domain_Noticia_cuerpo" z="juzxW4kY/PmgMWxqFKfkEnjkwoU="/>
+        <field:datetime dateTimePattern="${noticia_fecha_date_format}" field="fecha" id="c_com_danipereza_kandasmanager_domain_Noticia_fecha" required="true" z="JCGL7dEU4Q6G3jETI7jUPe021DU="/>
+    </form:update>
+</div>

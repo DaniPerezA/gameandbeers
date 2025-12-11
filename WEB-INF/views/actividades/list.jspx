@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:page="urn:jsptagdir:/WEB-INF/tags/form" xmlns:table="urn:jsptagdir:/WEB-INF/tags/form/fields" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    <page:list id="pl_com_danipereza_kandasmanager_domain_Actividad" items="${actividades}" z="EYJhDsaxahJ2uzOq7D9jtH6lGNE=">
+        <table:table data="${actividades}" id="l_com_danipereza_kandasmanager_domain_Actividad" path="/actividades" z="bVTLpnyR7RefqkGzGgQ68IqR/nw=">
+            <table:column id="c_com_danipereza_kandasmanager_domain_Actividad_equipo" property="equipo" z="FkuHoRdERwTmwzJ16t6kpf0E3YQ="/>
+            <table:column id="c_com_danipereza_kandasmanager_domain_Actividad_creador" property="creador" z="uaHzrX3A84Sydy6dr1rq+zaebig="/>
+            <table:column id="c_com_danipereza_kandasmanager_domain_Actividad_descripcion" property="descripcion" z="1OXeZZqF/V43e3VVncatqRizQ+8="/>
+            <table:column date="true" dateTimePattern="${actividad_fecha_date_format}" id="c_com_danipereza_kandasmanager_domain_Actividad_fecha" property="fecha" z="A1m5RrasNw46uj3TfaObkaAA0uw="/>
+            <table:column date="true" dateTimePattern="${actividad_hora_date_format}" id="c_com_danipereza_kandasmanager_domain_Actividad_hora" property="hora" z="rub3sSbLLlD/h4igBpjX/7FlzbA="/>
+        </table:table>
+    </page:list>
+</div>

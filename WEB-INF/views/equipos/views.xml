@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE tiles-definitions PUBLIC "-//Apache Software Foundation//DTD Tiles Configuration 2.1//EN" "http://tiles.apache.org/dtds/tiles-config_2_1.dtd">
+<tiles-definitions>
+    <definition extends="default" name="equipos/list">
+        <put-attribute name="body" value="/WEB-INF/views/equipos/list.jspx"/>
+    </definition>
+	<definition extends="default" name="equipos/show">
+	        <put-attribute name="body" value="/WEB-INF/views/equipos/show.jspx"/>
+	    </definition>
+	<definition extends="public" name="equipos/create">
+	        <put-attribute name="body" value="/WEB-INF/views/equipos/create.jspx"/>
+	    </definition>
+	<definition extends="default" name="equipos/update">
+	        <put-attribute name="body" value="/WEB-INF/views/equipos/update.jspx"/>
+	    </definition>
+	<definition extends="public" name="equipos/updateLogo">
+        	<put-attribute name="body" value="/WEB-INF/views/equipos/update_logo.jspx"/>
+    	</definition>
+    <definition extends="default" name="equipos/circular">
+        	<put-attribute name="body" value="/WEB-INF/views/equipos/circular.jspx"/>
+    	</definition>	    
+</tiles-definitions>

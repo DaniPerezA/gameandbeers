@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:field="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:page="urn:jsptagdir:/WEB-INF/tags/form" xmlns:spring="http://www.springframework.org/tags" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+   	    
+    <page:show id="ps_com_danipereza_kandasmanager_domain_Noticia" object="${noticia}" path="/noticias" z="user-managed">
+        <spring:url value="/jugadores/${noticia.creador.id}" var="playerUrl" />
+        
+        <!-- Rendered fields -->
+        <b><field:display displayLabel="false" field="titulo" id="s_com_danipereza_kandasmanager_domain_Noticia_titulo" object="${noticia}" z="user-managed"/></b>
+        <field:display displayLabel="false" date="true" dateTimePattern="${noticia_fecha_date_format}" field="fecha" id="s_com_danipereza_kandasmanager_domain_Noticia_fecha" object="${noticia}" z="user-managed"/>
+        <a href="${playerUrl}"><c:out value="${noticia.creador.mote}" /></a>
+        <br/><br/>
+        <div id="_s_com_danipereza_kandasmanager_domain_Noticia_cuerpo_id">
+        	<textarea id ="cuerpo_noticia" cols="70" rows="15" readonly="true" >${noticia.cuerpo}</textarea>    
+        </div>
+        
+        <!-- Not rendered fields -->
+        <field:display displayLabel="false" field="creador" id="s_com_danipereza_kandasmanager_domain_Noticia_creador" object="${noticia}" render="false" z="user-managed"/>
+        <field:display date="true" dateTimePattern="${noticia_hora_date_format}" field="hora" id="s_com_danipereza_kandasmanager_domain_Noticia_hora" object="${noticia}" render="false" z="user-managed"/>
+        <field:display field="equipo" id="s_com_danipereza_kandasmanager_domain_Noticia_equipo" object="${noticia}" render="false" z="user-managed"/>
+        <field:display field="cuerpo" id="s_com_danipereza_kandasmanager_domain_Noticia_cuerpo" object="${noticia}" render="false" z="user-managed"/>
+    </page:show>
+    <br/>
+	<c:if test="${not empty equipoSession}" >
+		<spring:url value="/equipos/${equipoSession.id}" var="teamHomeUrl"/>        
+       <p>
+       	<a href="${teamHomeUrl}"><spring:message code="equipo_homeUrl" arguments="${equipoSession.nombre}" /></a>
+       </p>
+    </c:if>
+    <br/>
+</div>

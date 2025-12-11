@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:field="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:page="urn:jsptagdir:/WEB-INF/tags/form" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    <page:show id="ps_com_danipereza_kandasmanager_domain_Torneo" object="${torneo}" path="/torneos" z="nX/KmMaWrQucY4Tx5UNXQqURkDk=">
+        <field:display field="nombre" id="s_com_danipereza_kandasmanager_domain_Torneo_nombre" object="${torneo}" z="7lCkj/q3O0fVX025nEPPUI0JBio="/>
+        <!-- Not rendered fields -->
+        <field:display field="equipo" id="s_com_danipereza_kandasmanager_domain_Torneo_equipo" object="${torneo}" render="false" z="user-managed"/>
+        <field:display field="totalTeamScore" id="s_com_danipereza_kandasmanager_domain_Torneo_totalTeamScore" object="${torneo}" render="false" z="user-managed"/>
+        <field:display field="totalRivalScore" id="s_com_danipereza_kandasmanager_domain_Torneo_totalRivalScore" object="${torneo}" render="false" z="user-managed"/>
+    </page:show>
+</div>

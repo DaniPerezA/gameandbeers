@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:field="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:form="urn:jsptagdir:/WEB-INF/tags/form" xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:spring="http://www.springframework.org/tags" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    <form:create id="fc_com_danipereza_kandasmanager_domain_Color" modelAttribute="color" path="/colores" render="${empty dependencies}" z="3L1VcW4c8mot/aFZBVVWJffNWDg=">
+        <field:input field="nombre" id="c_com_danipereza_kandasmanager_domain_Color_nombre" required="true" z="ipy/PppYe5vtvdG6E0k4z39xTQE="/>
+        <field:simple field="equipos" id="c_com_danipereza_kandasmanager_domain_Color_equipos" messageCode="entity_reference_not_managed" messageCodeAttribute="Equipo" z="ESjNlimR/c4WIiKfn8c+oGzyz8k="/>
+        <field:simple field="equipos1" id="c_com_danipereza_kandasmanager_domain_Color_equipos1" messageCode="entity_reference_not_managed" messageCodeAttribute="Equipo" z="+DoH9Qy2y3y1v1IC0hbp8MgIpJE="/>
+        <field:simple field="equipoes" id="c_com_danipereza_kandasmanager_domain_Color_equipoes" messageCode="entity_reference_not_managed" messageCodeAttribute="Equipo" z="ESjNlimR/c4WIiKfn8c+oGzyz8k="/>
+        <field:simple field="equipoes1" id="c_com_danipereza_kandasmanager_domain_Color_equipoes1" messageCode="entity_reference_not_managed" messageCodeAttribute="Equipo" z="+DoH9Qy2y3y1v1IC0hbp8MgIpJE="/>
+    </form:create>
+    <form:dependency dependencies="${dependencies}" id="d_com_danipereza_kandasmanager_domain_Color" render="${not empty dependencies}" z="DqWMPYCKJ4vDzluqxHForxz68+M="/>
+</div>

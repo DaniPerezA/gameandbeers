@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:field="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:form="urn:jsptagdir:/WEB-INF/tags/form" xmlns:jsp="http://java.sun.com/JSP/Page" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    <form:update id="fu_com_danipereza_kandasmanager_domain_Tipopartido" modelAttribute="tipopartido" path="/tipopartidos" versionField="none" z="5BgLVIAfK9rB3nFQ2YfrXiDREKI=">
+        <field:input field="nombre" id="c_com_danipereza_kandasmanager_domain_Tipopartido_nombre" required="true" z="vSk51uflrDGTCIAeZuntZAOhSS8="/>
+        <field:simple field="partidoes" id="c_com_danipereza_kandasmanager_domain_Tipopartido_partidoes" messageCode="entity_reference_not_managed" messageCodeAttribute="Partido" z="75cI1PT6R4K6ub6z9oFj7s0tG/k="/>
+    </form:update>
+</div>

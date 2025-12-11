@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" xmlns:fn="http://java.sun.com/jsp/jstl/functions" xmlns:form="http://www.springframework.org/tags/form" xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:page="urn:jsptagdir:/WEB-INF/tags/form" xmlns:spring="http://www.springframework.org/tags" xmlns:table="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:util="urn:jsptagdir:/WEB-INF/tags/util" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    <page:list id="pl_com_danipereza_kandasmanager_domain_Jugador" items="${equipo.jugadors}" z="user-managed">
+        <c:set value="false" var="ownPlayer"/>
+        <!-- Got this code from table.tagx -->
+        <c:set value="jugador" var="typeName"/>
+        <spring:url value="/images/delegado.png" var="imgDelegadoUrl"/>
+        <spring:url value="/images/lesionado.png" var="imgLesionadoUrl"/>
+        <spring:url value="/images/fichas.png" var="imgHojaUrl"/>
+        <table>
+            <thead>
+                <tr>
+                    <th>
+                        <spring:message code="label_com_danipereza_kandasmanager_domain_jugador_mote"/>
+                    </th>
+                    <th>
+                        <spring:message code="label_com_danipereza_kandasmanager_domain_jugador_dorsal"/>
+                    </th>
+                    <th>
+                        <spring:message code="label_com_danipereza_kandasmanager_domain_jugador_posicion"/>
+                    </th>
+                    <th>
+                        <spring:message code="label_com_danipereza_kandasmanager_domain_jugador_superpoder"/>
+                    </th>
+                    <th>
+                        <spring:message code="label_com_danipereza_kandasmanager_domain_jugador_asisto"/>
+                    </th>
+                    <th>
+                        <spring:message code="label_com_danipereza_kandasmanager_domain_jugador_otrosDatos"/>
+                    </th>
+                    <th/>
+                    <th/>
+                    <th/>
+                </tr>
+            </thead>
+            <c:forEach items="${equipo.jugadors}" var="jugador">
+                <c:set value="${jugadorSession.id eq jugador.id}" var="ownPlayer"/>
+                <tr>
+                    <td>
+                        <c:out value="${jugador.mote}"/>
+                        <c:if test="${delegado}"/>
+                    </td>
+                    <td class="centerText">
+                        <c:out value="${jugador.dorsal}"/>
+                    </td>
+                    <td>
+                        <c:out value="${jugador.posicion}"/>
+                    </td>
+                    <td>
+                        <c:out value="${jugador.superpoder}"/>
+                    </td>
+                    <td class="centerText">
+                        <c:if test="${jugador.asisto}">
+                            <spring:url value="/images/yes.png" var="imgUrl"/>
+                        </c:if>
+                        <c:if test="${not jugador.asisto}">
+                            <spring:url value="/images/no.png" var="imgUrl"/>
+                        </c:if>
+                        <img height="12px" src="${imgUrl}" width="12px"/>
+                    </td>
+                    <td class="centerText">
+                        <c:if test="${jugador.delegado}">
+                            <spring:message code="jugador_delegado_alt" var="altTxt"/>
+                            <img height="12px" src="${imgDelegadoUrl}" title="${altTxt}" width="12px"/>
+                        </c:if>
+                        <c:if test="${jugador.lesionado}">
+                            <spring:message code="jugador_lesionado_alt" var="altTxt"/>
+                            <img height="12px" src="${imgLesionadoUrl}" title="${altTxt}" width="12px"/>
+                        </c:if>
+                        <c:if test="${jugador.hoja}">
+                            <spring:message code="jugador_hoja_alt" var="altTxt"/>
+                            <img height="12px" src="${imgHojaUrl}" title="${altTxt}" width="12px"/>
+                        </c:if>
+                    </td>
+                    <td class="utilbox">
+                        <spring:url value="jugadores/${jugador.id}" var="show_form_url"/>
+                        <spring:url value="/resources/images/show.png" var="show_image_url"/>
+                        <spring:message arguments="${typeName}" code="entity_show" htmlEscape="false" var="show_label"/>
+                        <a alt="${fn:escapeXml(show_label)}" href="${show_form_url}" title="${fn:escapeXml(show_label)}">
+                            <img alt="${fn:escapeXml(show_label)}" class="image" src="${show_image_url}" title="${fn:escapeXml(show_label)}"/>
+                        </a>
+                    </td>
+                    <td class="utilbox">
+                        <c:if test="${ownPlayer}">
+                            <spring:message arguments="${typeName }" code="entity_update" htmlEscape="false" var="update_label"/>
+                            <spring:url value="jugadores/${jugador.id}" var="update_form_url">
+                                <spring:param name="form"/>
+                            </spring:url>
+                            <spring:url value="/resources/images/update.png" var="update_image_url"/>
+                            <spring:message arguments="${typeName}" code="entity_update" htmlEscape="false" var="update_label"/>
+                            <a alt="${fn:escapeXml(update_label)}" href="${update_form_url}" title="${fn:escapeXml(update_label)}">
+                                <img alt="${fn:escapeXml(update_label)}" class="image" src="${update_image_url}" title="${fn:escapeXml(update_label)}"/>
+                            </a>
+                        </c:if>
+                    </td>
+                    <td class="utilbox">
+                        <c:if test="${(ownPlayer or jugadorSession.delegado) and (fn:length(equipoSession.jugadors) gt 1)}">
+                            <spring:url value="jugadores/${jugador.id}" var="delete_form_url"/>
+                            <spring:url value="/resources/images/delete.png" var="delete_image_url"/>
+                            <form:form action="${delete_form_url}" method="DELETE">
+                                <spring:message arguments="${typeName}" code="entity_delete" htmlEscape="false" var="delete_label"/>
+                                <c:set var="delete_confirm_msg">
+                                    <spring:escapeBody javaScriptEscape="true">
+                                        <spring:message code="entity_delete_confirm"/>
+                                    </spring:escapeBody>
+                                </c:set>
+                                <input alt="${fn:escapeXml(delete_label)}" class="image" onclick="return confirm('${delete_confirm_msg}');" src="${delete_image_url}" title="${fn:escapeXml(delete_label)}" type="image" value="${fn:escapeXml(delete_label)}"/>
+                                <c:if test="${not empty param.page}">
+                                    <input name="page" type="hidden" value="1"/>
+                                </c:if>
+                                <c:if test="${not empty param.size}">
+                                    <input name="size" type="hidden" value="${fn:escapeXml(param.size)}"/>
+                                </c:if>
+                            </form:form>
+                        </c:if>
+                    </td>
+                </tr>
+            </c:forEach>
+            <tr class="footer">
+                <td colspan="9">
+                    <br/>
+                    <span class="new">
+                        <spring:url value="jugadores" var="create_url">
+                            <spring:param name="form"/>
+                        </spring:url>
+                        <a href="${create_url}">
+                            <spring:url value="/resources/images/add.png" var="create_img_url"/>
+                            <spring:message arguments="${typeName}" code="global_menu_new" htmlEscape="false" var="add_message"/>
+                            <img alt="${fn:escapeXml(add_message)}" src="${create_img_url}" title="${fn:escapeXml(add_message)}"/>
+                        </a>
+                    </span>
+                </td>
+            </tr>
+        </table>
+        <div id="leyenda" style="margin-top:15px;">
+            <span style="font-weight:bold;">
+                <spring:message code="jugador_leyenda_title"/>:</span>
+            <p>
+                <ul>
+                    <li>
+                        <img height="12px" src="${imgDelegadoUrl}" title="${altTxt}" width="12px"/>
+                        <spring:message code="jugador_leyenda_delegado"/>
+                    </li>
+                    <li>
+                        <img height="12px" src="${imgLesionadoUrl}" title="${altTxt}" width="12px"/>
+                        <spring:message code="jugador_leyenda_lesionado"/>
+                    </li>
+                    <li>
+                        <img height="12px" src="${imgHojaUrl}" title="${altTxt}" width="12px"/>
+                        <spring:message code="jugador_leyenda_hoja"/>
+                    </li>
+                </ul>
+            </p>
+        </div>
+        <!-- Not rendered. Kept for roo round-tripping feature -->
+        <table:table data="${equipo.jugadors}" id="l_com_danipereza_kandasmanager_domain_Jugador" path="/jugadores" render="false" z="user-managed">
+            <table:column id="c_com_danipereza_kandasmanager_domain_Jugador_mote" property="mote" z="user-managed"/>
+            <table:column id="c_com_danipereza_kandasmanager_domain_Jugador_dorsal" property="dorsal" z="user-managed"/>
+            <table:column id="c_com_danipereza_kandasmanager_domain_Jugador_posicion" property="posicion" z="user-managed"/>
+            <table:column id="c_com_danipereza_kandasmanager_domain_Jugador_superpoder" property="superpoder" z="user-managed"/>
+            <!-- Not rendered fields -->
+            <table:column id="c_com_danipereza_kandasmanager_domain_Jugador_password" property="password" render="false" z="user-managed"/>
+            <table:column id="c_com_danipereza_kandasmanager_domain_Jugador_equipo" property="equipo" render="false" z="user-managed"/>
+            <table:column id="c_com_danipereza_kandasmanager_domain_Jugador_fotoPath" property="fotoPath" render="false" z="user-managed"/>
+            <table:column id="c_com_danipereza_kandasmanager_domain_Jugador_delegado" property="delegado" render="false" z="user-managed"/>
+        </table:table>
+    </page:list>
+    <br/>
+    <c:if test="${not empty equipoSession}">
+        <spring:url value="/equipos/${equipoSession.id}" var="teamHomeUrl"/>
+        <p>
+            <a href="${teamHomeUrl}">
+                <spring:message arguments="${equipoSession.nombre}" code="equipo_homeUrl"/>
+            </a>
+        </p>
+    </c:if>
+</div>

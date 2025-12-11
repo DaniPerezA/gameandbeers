@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" xmlns:field="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:fn="http://java.sun.com/jsp/jstl/functions" xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:page="urn:jsptagdir:/WEB-INF/tags/form" xmlns:spring="http://www.springframework.org/tags" xmlns:table="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:util="urn:jsptagdir:/WEB-INF/tags/util" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    
+    <spring:message code="global_close" var="closeLabel" />
+    <spring:message code="reto_chicken" var="chickenLabel" />
+    <spring:message code="reto_accept" var="acceptLabel" />
+    <spring:url value="/retos" var="retosUrl" />
+    
+    <script>
+    dojo.addOnLoad(function() {
+		var content = dojo.byId("attendance").innerHTML;
+	    attendanceDialog = new dijit.Dialog({
+	        title: '<spring:message code="equipo_nextGame_attendance" />',
+	        style: "width: 450px",
+	        content: content
+	    });
+	    
+	});
+    
+    function confirmRetoDialog(nombreEquipo, idEquipo) {
+    	var form = dojo.byId("dialogForm").action = "${retosUrl}/email/" + idEquipo;
+    	var retoMsgSpan = dojo.byId("retoMsgId");
+    	dojo.destroy(retoMsgSpan);
+    	var confirmDialogDiv = dojo.byId("confirm");
+		var retoMsg = dojo.create("span", 
+								  {innerHTML: '<spring:message code="reto_confirm_msg" arguments="' + nombreEquipo + '" htmlEscape="false" />',
+								   id: "retoMsgId"},
+								  confirmDialogDiv, "first");
+		var confirmDialogContent = dojo.byId("confirm").innerHTML;
+	    confirmDialog = new dijit.Dialog({
+	    	title: '<spring:message code="reto_confirm_title" />',
+	    	style: "width: 450px",
+	    	content: confirmDialogContent
+	    });
+	    confirmDialog.show();
+	    return false;
+	}
+	</script>
+    
+    
+    <!-- Reto -->
+    <c:set var="ownTeam" value="true" />
+    <c:if test="${equipoLogo.id ne equipoSession.id}">
+    	<c:set var="ownTeam" value="false" />
+    	<spring:url value="/images/challenge.png" var="imgRetoUrl" />
+    	<spring:message code="equipo_not_user_team" htmlEscape="false" />
+    	<br/><br/>
+    </c:if>
+    
+    <!-- Confirmation dialog content and script-->
+	<div id="confirm" style="display:none;">
+		<form name="dialogForm" id="dialogForm" action="">
+			<div style="float:right;margin:10px 30px 10px 30px;">
+				<input type="submit" value="${acceptLabel}" />
+			</div>
+			<div style="float:left;margin:10px 30px 10px 30px;">
+				<input type="button" value="${chickenLabel}" onclick="confirmDialog.hide();" />
+			</div>
+		</form>
+	</div>
+    
+    <!-- Attendance list -->
+    <div id="attendance" style="display:none;">
+	    <c:choose>
+			<c:when test="${fn:length(attendanceList) gt 0}">
+				<div style="float:right;margin-right:10px;width:200px;clear:right;">
+					<spring:message code="equipo_nextGame_attendance_hoja" htmlEscape="false" />
+				</div>
+				<spring:message code="equipo_nextGame_attendance_number" arguments="${fn:length(attendanceList)}" />:
+				<ul style="list-style:none;">
+		   		<c:forEach items="${attendanceList}" var="jugador">
+		   			<c:choose>
+		   				<c:when test="${jugador.hoja}">
+		   					<li><b>${jugador.mote}</b></li>
+		   				</c:when>
+		   				<c:otherwise>
+		   					<li>${jugador.mote}</li>
+		   				</c:otherwise>
+		   			</c:choose>
+		     	</c:forEach>
+		     	</ul>
+		    </c:when>
+		    <c:otherwise>
+		    	<spring:message code="equipo_nextGame_attendance_empty" />
+		    </c:otherwise>
+	 	</c:choose>
+	    <div style="text-align:right">
+	     	<input type="button" value="${closeLabel}" onclick="attendanceDialog.hide();" />
+     	</div>
+    </div>
+    
+    <!-- Next game panel -->
+    <c:if test="${ownTeam}">
+    	<spring:message code="equipo_nextGame_title" var="nextGameTitle" htmlEscape="false"/>
+    	<util:panel title="${nextGameTitle}" id="nextGame_id">
+   			<c:if test="${not empty nextGame}">
+	        	<c:choose>
+	        		<c:when test="${nextGame.enCasa}">
+	        			<span style="margin-right:15px;"><c:out value="${equipoLogo.nombre}" /> vs <c:out value="${nextGame.rival}" /></span> 	
+	        		</c:when>
+	        		<c:otherwise>
+	        			<span style="margin-right:15px;"><c:out value="${nextGame.rival}" /> vs <c:out value="${equipoLogo.nombre}" /></span>
+	        		</c:otherwise>
+	        	</c:choose>
+	        	<span style="margin-right:15px;"><fmt:formatDate type="date" value="${nextGame.fecha}"/>, <fmt:formatDate pattern="HH:mm" value="${nextGame.hora}" /></span>
+	        	<span style="margin-right:15px;"><c:out value="${nextGame.lugar}" /></span>
+	        	<a href="javascript:attendanceDialog.show();" style="margin-right:20px;display:inline-block;"><spring:message code="equipo_nextGame_attendance" /></a>
+        	</c:if>
+        	<c:if test="${empty nextGame}">
+        		<spring:message code="equipo_nextGame_no_found" htmlEscape="false" />
+        	</c:if>
+    	</util:panel>
+    	<br/>
+    </c:if>
+    
+    <c:if test="${not ownTeam}">
+    	<spring:message code="equipo_rival_information" var="rivalTitle" htmlEscape="false" />
+    </c:if>
+    <page:show id="ps_com_danipereza_kandasmanager_domain_Equipo" object="${equipoLogo}" path="/equipos" z="user-managed" label="${rivalTitle}">
+        <image height="150" src="${teamLogoUri}" width="200" style="float:right;" />
+        <field:display field="nombre" id="s_com_danipereza_kandasmanager_domain_Equipo_nombre" object="${equipoLogo}" z="user-managed"/>
+        <field:display field="deporte" id="s_com_danipereza_kandasmanager_domain_Equipo_deporte" object="${equipoLogo}" z="user-managed"/>
+        <field:display field="sexo" id="s_com_danipereza_kandasmanager_domain_Equipo_sexo" object="${equipoLogo}" z="user-managed"/>
+        <field:display field="localidad" id="s_com_danipereza_kandasmanager_domain_Equipo_localidad" object="${equipoLogo}" z="user-managed"/>
+        <field:display field="categoria" id="s_com_danipereza_kandasmanager_domain_Equipo_categoria" object="${equipoLogo}" z="user-managed"/>
+        <field:display field="color1" id="s_com_danipereza_kandasmanager_domain_Equipo_color1" object="${equipoLogo}" z="user-managed"/>
+        
+        <!-- Reto / attendance button -->
+        <c:choose>
+	        <c:when test="${not ownTeam}">
+	        	<div class="reto">
+	        		<spring:message var="retoMsg" code="reto_confirm_msg" arguments="${equipoLogo.nombre}" htmlEscape="false" />
+	        		<spring:url value="/retos/email/${equipoLogo.id}" var="mailUrl" />
+	    			<a href="#" onclick="return confirmRetoDialog('${equipoLogo.nombre}','${equipoLogo.id}');"><img src="${imgRetoUrl}" style="border:solid 1px #250241;"  /></a>
+	        	</div>
+	        </c:when>
+	        <c:when test="${ownTeam and not empty nextGame}">
+	        	<div class="reto">
+	        		<span><spring:message code="jugador_attendance_question" /></span><br/>
+	        		<spring:url value="/jugadores/attendance" var="attendanceUrl" />
+	    			<a href="${attendanceUrl}">
+	    				<button id="attendanceBtn">
+	    					<c:choose>
+	    						<c:when test="${jugadorSession.asisto}">
+	    							<spring:message code="jugador_attendance_no" />
+	    						</c:when>
+	    						<c:otherwise>
+	    							<spring:message code="jugador_attendance_yes" />
+	    						</c:otherwise>
+	    					</c:choose>
+	    				</button>
+	    			</a>
+	        	</div>
+	        </c:when>
+        </c:choose>
+        
+        <field:display field="color2" id="s_com_danipereza_kandasmanager_domain_Equipo_color2" object="${equipoLogo}" z="user-managed"/>
+        <field:display field="sede" id="s_com_danipereza_kandasmanager_domain_Equipo_sede" object="${equipoLogo}" z="user-managed"/>
+        <field:display field="lema" id="s_com_danipereza_kandasmanager_domain_Equipo_lema" object="${equipoLogo}" z="user-managed"/>
+        <field:display field="twitter" id="s_com_danipereza_kandasmanager_domain_Equipo_twitter" object="${equipoLogo}" z="user-managed"/>
+        <field:display field="fb" id="s_com_danipereza_kandasmanager_domain_Equipo_fb" object="${equipoLogo}" z="user-managed"/>
+        
+        <c:if test="${not empty equipoSession}">
+        	<c:if test="${ownTeam}">
+        	<p>
+                <spring:message arguments="${fn:length(equipoLogo.simpatizantes)}" code="equipo_numSimpatizantes"/>
+                <c:if test="${fn:length(equipoLogo.simpatizantes) gt 0}">
+                    <spring:url value="/simpatizantes" var="simpatizantesListUrl">
+                    	<spring:param name="page" value="1" />
+                		<spring:param name="size" value="10" />
+                	</spring:url>
+                    <a href="${simpatizantesListUrl}" style="margin-left:10px;"><spring:message code="simpatizante_watch" /></a>
+                </c:if>
+                <br/>
+                <spring:url value="/simpatizantes" var="simpatizantesNewUrl" >
+                	<spring:param name="form" />
+                </spring:url>
+                <a href="${simpatizantesNewUrl}"><spring:message code="simpatizante_new" /></a>
+            </p>
+            </c:if>
+            <c:if test="${equipoSession.id ne equipoId }">
+                <spring:url value="/equipos/${equipoSession.id}" var="teamHomeUrl"/>
+                <a href="${teamHomeUrl}">
+                    <spring:message arguments="${equipoSession.nombre}" code="equipo_homeUrl"/>
+                </a>
+            </c:if>
+        </c:if>
+        
+        
+        <!-- not rendered fields -->
+        <field:display field="email" id="s_com_danipereza_kandasmanager_domain_Equipo_email" object="${equipoLogo}" render="false" z="user-managed"/>
+        <field:display field="pais" id="s_com_danipereza_kandasmanager_domain_Equipo_pais" object="${equipoLogo}" render="false" z=""/>
+        <field:display field="password" id="s_com_danipereza_kandasmanager_domain_Equipo_password" object="${equipoLogo}" render="false" z=""/>
+        <field:display field="logoPath" id="s_com_danipereza_kandasmanager_domain_Equipo_logoPath" object="${equipoLogo}" render="false" z="user-managed"/>
+    </page:show>
+    
+    <page:list id="pl_com_danipereza_kandasmanager_domain_Jugador" items="${equipoLogo.jugadors}" z="" >
+          <table:table data="${equipoLogo.jugadors}" id="l_com_danipereza_kandasmanager_domain_Jugador" show="${ownTeam}" path="/jugadores" z="">
+              <table:column id="c_com_danipereza_kandasmanager_domain_Jugador_mote" property="mote" z=""/>
+              <table:column id="c_com_danipereza_kandasmanager_domain_Jugador_dorsal" property="dorsal" z=""/>
+              <table:column id="c_com_danipereza_kandasmanager_domain_Jugador_posicion" property="posicion" z=""/>
+              <table:column id="c_com_danipereza_kandasmanager_domain_Jugador_superpoder" property="superpoder" z=""/>
+          </table:table>
+   </page:list>
+         
+</div>

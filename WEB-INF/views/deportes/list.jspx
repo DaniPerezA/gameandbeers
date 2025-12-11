@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:page="urn:jsptagdir:/WEB-INF/tags/form" xmlns:table="urn:jsptagdir:/WEB-INF/tags/form/fields" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    <page:list id="pl_com_danipereza_kandasmanager_domain_Deporte" items="${deportes}" z="CxefdxYY/nL8eExAo+dk9IOQEVI=">
+        <table:table data="${deportes}" id="l_com_danipereza_kandasmanager_domain_Deporte" path="/deportes" z="llefrn3xUT2l+JO8cgnQf352rj8=">
+            <table:column id="c_com_danipereza_kandasmanager_domain_Deporte_nombre" property="nombre" z="RIK0Pa4+qwqMQ1/PVmUK0zVPQ7s="/>
+        </table:table>
+    </page:list>
+</div>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:fmt="http://java.sun.com/jsp/jstl/fmt" xmlns:fn="http://java.sun.com/jsp/jstl/functions" xmlns:form="http://www.springframework.org/tags/form" xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:page="urn:jsptagdir:/WEB-INF/tags/form" xmlns:spring="http://www.springframework.org/tags" xmlns:table="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:util="urn:jsptagdir:/WEB-INF/tags/util" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    <c:if test="${not empty equipoSession}">
+        <!-- Next game box -->
+        <div id="nextGame">
+            <b>
+                <spring:message code="equipo_nextGame_title"/>:</b>
+            <br/>
+            <c:if test="${not empty nextGame}">
+                <c:choose>
+                    <c:when test="${nextGame.enCasa}">
+                        <span style="margin-right:15px;"><c:out value="${equipoSession.nombre}"/> vs <c:out value="${nextGame.rival}"/></span>
+                    </c:when>
+                    <c:otherwise>
+                        <span style="margin-right:15px;"><c:out value="${nextGame.rival}"/> vs <c:out value="${equipoSession.nombre}"/></span>
+                    </c:otherwise>
+                </c:choose>
+                <span style="margin-right:15px;"><fmt:formatDate type="date" value="${nextGame.fecha}"/>, <fmt:formatDate pattern="HH:mm" value="${nextGame.hora}"/></span>
+                <span style="margin-right:15px;"><c:out value="${nextGame.lugar}"/></span>
+            </c:if>
+            <c:if test="${empty nextGame}">
+                <spring:message code="equipo_nextGame_no_found" htmlEscape="false"/>
+            </c:if>
+        </div>
+    </c:if>
+    <br/>
+    <br/>
+    <c:forEach items="${torneos}" var="torneo">
+        <c:set value="${torneo.partidoes}" var="partidos"/>
+        <c:if test="${fn:length(partidos) &gt; 0}">
+            <spring:message code="label_com_danipereza_kandasmanager_domain_torneo" var="torneoLabel"/>
+            <c:set value="${torneoLabel}: ${torneo.nombre}" var="torneoTitle"/>
+            <util:panel id="torneo_${torneo.id}" title="${torneoTitle}" openPane="false">
+            	
+            	<div id="totalScore" style="float:right;">
+            		<c:choose>
+            			<c:when test="${torneo.totalTeamScore ge torneo.totalRivalScore}">
+            				<span style="color:#7db223;"><spring:message code="torneo_totalScore" /> ${torneo.totalTeamScore} - ${torneo.totalRivalScore} (+${torneo.totalTeamScore - torneo.totalRivalScore})</span>
+            			</c:when>
+            			<c:otherwise>
+            				<span style="color:red;"><spring:message code="torneo_totalScore" /> ${torneo.totalTeamScore} - ${torneo.totalRivalScore} (${torneo.totalTeamScore - torneo.totalRivalScore})</span>
+            			</c:otherwise>
+            		</c:choose>
+            	</div>
+            	
+                <table>
+                    <thead>
+                        <tr>
+                        	<th>
+                                <spring:message code="label_com_danipereza_kandasmanager_domain_partido_fecha"/>
+                            </th>
+                            <th>
+                                <spring:message code="label_com_danipereza_kandasmanager_domain_partido_local"/>
+                            </th>
+                            <th>
+                                <spring:message code="label_com_danipereza_kandasmanager_domain_partido_visitante"/>
+                            </th>
+                            <th>
+                                <spring:message code="label_com_danipereza_kandasmanager_domain_partido_hora_short"/>
+                            </th>
+                            <th>
+                                <spring:message code="label_com_danipereza_kandasmanager_domain_partido_lugar"/>
+                            </th>
+                            <th>
+                                <spring:message code="label_com_danipereza_kandasmanager_domain_partido_resultado"/>
+                            </th>
+                            <!-- CRUD buttons -->
+                            <th/>
+                            <th/>
+                            <th/>
+                        </tr>
+                    </thead>
+                    <c:forEach items="${partidos}" var="partido">
+                        <tr>
+                        	<td>
+                                <fmt:formatDate type="date" value="${partido.fecha}"/>
+                            </td>
+                            <c:choose>
+                                <c:when test="${partido.enCasa}">
+                                    <td>
+                                        <b>${equipoSession.nombre}</b>
+                                    </td>
+                                    <td>${partido.rival}</td>
+                                </c:when>
+                                <c:otherwise>
+                                    <td>${partido.rival}</td>
+                                    <td>
+                                        <b>${equipoSession.nombre}</b>
+                                    </td>
+                                </c:otherwise>
+                            </c:choose>
+                            <td>
+                                <fmt:formatDate pattern="HH:mm" value="${partido.hora}"/>
+                            </td>
+                            <td>${partido.lugar}</td>
+                            <td>
+                            	<c:choose>
+                            		<c:when test="${empty partido.resultado}"><spring:message code="partido_no_jugado" /></c:when>
+                            		<c:otherwise>${partido.resultado}</c:otherwise>
+                            	</c:choose>
+                            </td>
+                            <!-- Got this code from table.tagx -->
+                            <c:set value="partido" var="typeName"/>
+                            <td class="utilbox">
+                                <spring:url value="partidos/${partido.id}" var="show_form_url"/>
+                                <spring:url value="/resources/images/show.png" var="show_image_url"/>
+                                <spring:message arguments="${typeName}" code="entity_show" htmlEscape="false" var="show_label"/>
+                                <a alt="${fn:escapeXml(show_label)}" href="${show_form_url}" title="${fn:escapeXml(show_label)}">
+                                    <img alt="${fn:escapeXml(show_label)}" class="image" src="${show_image_url}" title="${fn:escapeXml(show_label)}"/>
+                                </a>
+                            </td>
+                            <td class="utilbox">
+                                <spring:message arguments="${typeName }" code="entity_update" htmlEscape="false" var="update_label"/>
+                                <spring:url value="partidos/${partido.id}" var="update_form_url">
+                                    <spring:param name="form"/>
+                                </spring:url>
+                                <spring:url value="/resources/images/update.png" var="update_image_url"/>
+                                <spring:message arguments="${typeName}" code="entity_update" htmlEscape="false" var="update_label"/>
+                                <a alt="${fn:escapeXml(update_label)}" href="${update_form_url}" title="${fn:escapeXml(update_label)}">
+                                    <img alt="${fn:escapeXml(update_label)}" class="image" src="${update_image_url}" title="${fn:escapeXml(update_label)}"/>
+                                </a>
+                            </td>
+                            <td class="utilbox">
+                                <spring:url value="partidos/${partido.id}" var="delete_form_url"/>
+                                <spring:url value="/resources/images/delete.png" var="delete_image_url"/>
+                                <form:form action="${delete_form_url}" method="DELETE">
+                                    <spring:message arguments="${typeName}" code="entity_delete" htmlEscape="false" var="delete_label"/>
+                                    <c:set var="delete_confirm_msg">
+                                        <spring:escapeBody javaScriptEscape="true">
+                                            <spring:message code="entity_delete_confirm"/>
+                                        </spring:escapeBody>
+                                    </c:set>
+                                    <input alt="${fn:escapeXml(delete_label)}" class="image" onclick="return confirm('${delete_confirm_msg}');" src="${delete_image_url}" title="${fn:escapeXml(delete_label)}" type="image" value="${fn:escapeXml(delete_label)}"/>
+                                    <c:if test="${not empty param.page}">
+                                        <input name="page" type="hidden" value="1"/>
+                                    </c:if>
+                                    <c:if test="${not empty param.size}">
+                                        <input name="size" type="hidden" value="${fn:escapeXml(param.size)}"/>
+                                    </c:if>
+                                </form:form>
+                            </td>
+                        </tr>
+                    </c:forEach>
+                </table>
+            </util:panel>
+        </c:if>
+        <br/>
+    </c:forEach>
+   	
+   	<br/>
+	<c:if test="${not empty equipoSession}" >
+		<spring:url value="/equipos/${equipoSession.id}" var="teamHomeUrl"/>        
+       <p>
+       	<a href="${teamHomeUrl}"><spring:message code="equipo_homeUrl" arguments="${equipoSession.nombre}" /></a>
+       </p>
+    </c:if>
+    
+    <!-- Not rendered. Kept for roo round-tripping feature -->
+    <page:list id="pl_com_danipereza_kandasmanager_domain_Partido" items="${partidos}" render="false" z="user-managed">
+        <table:table data="${partidos}" id="l_com_danipereza_kandasmanager_domain_Partido" path="/partidos" z="user-managed">
+            <table:column id="c_com_danipereza_kandasmanager_domain_Partido_equipo" property="equipo" z="user-managed"/>
+            <table:column id="c_com_danipereza_kandasmanager_domain_Partido_tipo" property="tipo" z="user-managed"/>
+            <table:column id="c_com_danipereza_kandasmanager_domain_Partido_torneo" property="torneo" z="user-managed"/>
+            <table:column id="c_com_danipereza_kandasmanager_domain_Partido_rival" property="rival" z="user-managed"/>
+            <table:column id="c_com_danipereza_kandasmanager_domain_Partido_enCasa" property="enCasa" z="user-managed"/>
+            <table:column date="true" dateTimePattern="${partido_fecha_date_format}" id="c_com_danipereza_kandasmanager_domain_Partido_fecha" property="fecha" z="user-managed"/>
+            <table:column date="true" dateTimePattern="${partido_hora_date_format}" id="c_com_danipereza_kandasmanager_domain_Partido_hora" property="hora" z="BJyPrnQY/aSHCwxVBZAD94xyWcQ="/>
+        </table:table>
+    </page:list>
+    
+</div>

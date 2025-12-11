@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:field="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:form="urn:jsptagdir:/WEB-INF/tags/form" xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:spring="http://www.springframework.org/tags" version="2.0">
+    <script type="text/javascript">
+		//For popup logo update. Uncomment button to enable
+		function updateLogo() {  
+		    //Create the popup and store the returning id in the variable
+		    var id = document.getElementById('_id_id').value; //id constructed by Spring MVC
+		    popup = window.open("/kandasmanager/equipos/logo/update/"+ id +"?form", "update_logo",  
+		        "scrollbars,resizable,width=600,height=600");
+		    
+		}
+		
+		function changeDisplay()	{
+			div = document.getElementById('passwordChange');
+			if (div.style.display == 'none')	{
+				div.style.display = 'block';
+			} else	{
+				div.style.display = 'none';
+			}
+		}
+	</script>
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    
+    <c:if test="${not empty equipoSession }">
+    	<spring:url value="/equipos/${equipoSession.id}" var="teamHomeUrl"/>
+    </c:if>
+    
+    <form:create id="fu_com_danipereza_kandasmanager_domain_EquipoLogo" modelAttribute="equipoLogo" multipart="true" path="/equipos/logoUpdate/${id}" render="${empty dependencies}" z="user-managed">
+    	<a href="${teamHomeUrl}"><image height="150" src="${teamLogoUri}" width="200"/></a>
+    	<br/><br/>
+        <field:input field="logo" id="c_com_danipereza_kandasmanager_domain_Equipo_logo" type="file" z="user-managed"/>
+    </form:create>
+	<c:if test="${not empty equipoSession}" >
+		<spring:url value="/equipos/${equipoSession.id}" var="teamHomeUrl"/>        
+       <p>
+       	<a href="${teamHomeUrl}"><spring:message code="equipo_homeUrl" arguments="${equipoSession.nombre}" /></a>
+       </p>
+    </c:if>
+    <form:update id="fu_com_danipereza_kandasmanager_domain_Equipo" modelAttribute="equipoLogo" path="/equipos" versionField="none" z="user-managed">
+        <br/>
+        <br/>
+        <!-- Uncomment for popup logo update -->
+        <!-- <input type="button" onclick="updateLogo()" value="Cambiar" />  -->
+        <field:input field="nombre" id="c_com_danipereza_kandasmanager_domain_Equipo_nombre" required="true" z=""/>
+        <!-- Password change management -->
+        <a href="javascript:changeDisplay();">
+            <spring:message code="equipo_changePassword"/>
+        </a>
+        <br/>
+        <br/>
+        <c:set value="none" var="display"/>
+        <spring:bind path="equipoLogo.password">
+            <c:if test="${not empty status.errorMessages}">
+                <c:set value="block" var="display"/>
+            </c:if>
+        </spring:bind>
+        <div id="passwordChange" style="display:${display};">
+            <p>
+                <spring:message code="equipo_changePassword_note" htmlEscape="false"/>
+            </p>
+            <field:input field="password" id="c_com_danipereza_kandasmanager_domain_Equipo_password" required="false" type="password" z="user-managed"/>
+            <field:input disableFormBinding="true" field="newPassword" id="c_com_danipereza_kandasmanager_domain_Equipo_newPassword" required="false" type="password"/>
+            <field:input disableFormBinding="true" field="newPassword_repeat" id="c_com_danipereza_kandasmanager_domain_Equipo_newPassword_repeat" required="false" type="password"/>
+        </div>
+        <br/>
+        <field:select field="deporte" id="c_com_danipereza_kandasmanager_domain_Equipo_deporte" itemValue="id" items="${deportes}" path="/deportes" z="user-managed"/>
+        <field:select field="sexo" id="c_com_danipereza_kandasmanager_domain_Equipo_sexo" items="${sexoes}" path="sexos" z="user-managed"/>
+        <field:input field="localidad" id="c_com_danipereza_kandasmanager_domain_Equipo_localidad" z="user-managed"/>
+        <field:select field="pais" id="c_com_danipereza_kandasmanager_domain_Equipo_pais" itemValue="id" items="${paises}" path="/paises" z="user-managed"/>
+        <field:select field="categoria" id="c_com_danipereza_kandasmanager_domain_Equipo_categoria" itemValue="id" items="${categorias}" path="/categorias" z=""/>
+        <field:select field="color1" id="c_com_danipereza_kandasmanager_domain_Equipo_color1" itemValue="id" items="${colores}" path="/colores" z="user-managed"/>
+        <field:select field="color2" id="c_com_danipereza_kandasmanager_domain_Equipo_color2" itemValue="id" items="${colores}" path="/colores" z="user-managed"/>
+        <field:input field="sede" id="c_com_danipereza_kandasmanager_domain_Equipo_sede" z="user-managed"/>
+        <field:input field="lema" id="c_com_danipereza_kandasmanager_domain_Equipo_lema" z="user-managed"/>
+        <field:input field="twitter" id="c_com_danipereza_kandasmanager_domain_Equipo_twitter" z="user-managed"/>
+        <field:input field="fb" id="c_com_danipereza_kandasmanager_domain_Equipo_fb" z="user-managed"/>
+        <field:input field="email" id="c_com_danipereza_kandasmanager_domain_Equipo_email" required="true" type="hidden" z="user-managed"/>
+        
+        <!-- Not rendered fields -->
+        <field:input field="logoPath" id="c_com_danipereza_kandasmanager_domain_Equipo_logoPath" render="false" z="user-managed"/>
+        <field:simple field="noticias" id="c_com_danipereza_kandasmanager_domain_Equipo_noticias" messageCode="entity_reference_not_managed" messageCodeAttribute="Noticia" render="false" z="user-managed"/>
+        <field:simple field="simpatizantes" id="c_com_danipereza_kandasmanager_domain_Equipo_simpatizantes" messageCode="entity_reference_not_managed" messageCodeAttribute="Simpatizante" render="false" z="user-managed"/>
+        <field:simple field="actividads" id="c_com_danipereza_kandasmanager_domain_Equipo_actividads" messageCode="entity_reference_not_managed" messageCodeAttribute="Actividad" render="false" z="user-managed"/>
+        <field:simple field="jugadors" id="c_com_danipereza_kandasmanager_domain_Equipo_jugadors" messageCode="entity_reference_not_managed" messageCodeAttribute="Jugador" render="false" z="user-managed"/>
+        <field:simple field="retoes" id="c_com_danipereza_kandasmanager_domain_Equipo_retoes" messageCode="entity_reference_not_managed" messageCodeAttribute="Reto" render="false" z="user-managed"/>
+        <field:simple field="retoes1" id="c_com_danipereza_kandasmanager_domain_Equipo_retoes1" messageCode="entity_reference_not_managed" messageCodeAttribute="Reto" render="false" z="user-managed"/>
+        <field:simple field="partidoes" id="c_com_danipereza_kandasmanager_domain_Equipo_partidoes" messageCode="entity_reference_not_managed" messageCodeAttribute="Partido" render="false" z="user-managed"/>
+        <field:simple field="torneos" id="c_com_danipereza_kandasmanager_domain_Equipo_torneos" messageCode="entity_reference_not_managed" messageCodeAttribute="Torneo" render="false" z="user-managed"/>
+    </form:update>
+    <br/>
+	<c:if test="${not empty equipoSession}" >
+       <p>
+       	<a href="${teamHomeUrl}"><spring:message code="equipo_homeUrl" arguments="${equipoSession.nombre}" /></a>
+       </p>
+    </c:if>
+</div>

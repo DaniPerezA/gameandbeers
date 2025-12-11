@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:fn="http://java.sun.com/jsp/jstl/functions" xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:page="urn:jsptagdir:/WEB-INF/tags/form" xmlns:spring="http://www.springframework.org/tags" xmlns:table="urn:jsptagdir:/WEB-INF/tags/form/fields" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    
+    <page:list id="pl_com_danipereza_kandasmanager_domain_Torneo" items="${torneos}" z="user-managed">
+    	<spring:message code="torneo_delete_warning" htmlEscape="false" />
+    	<br/><br/>
+        <table:table data="${torneos}" delete="${fn:length(item[partidoes]) eq 0 }" id="l_com_danipereza_kandasmanager_domain_Torneo" path="/torneos" show="false" create="true" z="user-managed">
+            <table:column id="c_com_danipereza_kandasmanager_domain_Torneo_nombre" property="nombre" z="user-managed"/>
+            <!-- Not rendered fields -->
+            <table:column id="c_com_danipereza_kandasmanager_domain_Torneo_equipo" property="equipo" render="false" z="user-managed"/>
+            <table:column id="c_com_danipereza_kandasmanager_domain_Torneo_totalTeamScore" property="totalTeamScore" render="false" z="user-managed"/>
+            <table:column id="c_com_danipereza_kandasmanager_domain_Torneo_totalRivalScore" property="totalRivalScore" render="false" z="user-managed"/>
+        </table:table>
+    </page:list>
+    <br/>
+	<c:if test="${not empty equipoSession}" >
+		<spring:url value="/equipos/${equipoSession.id}" var="teamHomeUrl"/>        
+       <p>
+       	<a href="${teamHomeUrl}"><spring:message code="equipo_homeUrl" arguments="${equipoSession.nombre}" /></a>
+       </p>
+    </c:if>
+    <br/>
+</div>

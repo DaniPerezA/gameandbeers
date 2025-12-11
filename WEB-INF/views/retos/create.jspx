@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:field="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:fn="http://java.sun.com/jsp/jstl/functions" xmlns:form="urn:jsptagdir:/WEB-INF/tags/form" xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:spring="http://www.springframework.org/tags" xmlns:util="urn:jsptagdir:/WEB-INF/tags/util" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    <spring:url value="/retos" var="retosUrl"/>
+    <spring:url value="/retos/maxPages" var="maxPagesUrl"/>
+    <spring:url value="/equipos" var="equiposGenericUrl"/>
+    <spring:url value="/images" var="imagesGenericUrl"/>
+    <spring:url value="/resources/images/resultset_first.png" var="first_image_url"/>
+    <spring:url value="/resources/images/resultset_previous.png" var="previous_image_url"/>
+    <spring:url value="/resources/images/resultset_next.png" var="next_image_url"/>
+    <spring:url value="/resources/images/resultset_last.png" var="last_image_url"/>
+    <spring:message code="global_search" var="searchLabel"/>
+    <spring:message code="global_close" var="closeLabel"/>
+    <spring:message code="reto_chicken" var="chickenLabel"/>
+    <spring:message code="reto_accept" var="acceptLabel"/>
+    <spring:message code="list_first" htmlEscape="false" var="first_label"/>
+    <spring:message code="list_previous" htmlEscape="false" var="previous_label"/>
+    <spring:message code="list_next" htmlEscape="false" var="next_label"/>
+    <spring:message code="list_last" htmlEscape="false" var="last_label"/>
+    <c:set value="1" var="page"/>
+    <c:set value="${maxPages}" var="maxPages"/>
+    <script>
+		dojo.addOnLoad(function() {
+			var helpDialogContent = dojo.byId("help").innerHTML;
+		    helpDialog = new dijit.Dialog({
+		        title: '<spring:message code="reto_dialog_title"/>',
+		        style: "width: 450px",
+		        content: helpDialogContent
+		    });
+		});
+		
+		function confirmDialogAfterSearch(nombreEquipo, idEquipo) {
+			var form = dojo.byId("dialogForm").action = "${retosUrl}/email/" + idEquipo;
+			var retoMsgSpan = dojo.byId("retoMsgId");
+			dojo.destroy(retoMsgSpan);
+			var confirmDialogDiv = dojo.byId("confirm");
+			var retoMsg = dojo.create("span", 
+									  {innerHTML: '<spring:message arguments="' + nombreEquipo + '" code="reto_confirm_msg" htmlEscape="false"/>',
+									   id: "retoMsgId"},
+									  confirmDialogDiv, "first");
+			var confirmDialogContent = dojo.byId("confirm").innerHTML;
+		    confirmDialog = new dijit.Dialog({
+		    	title: '<spring:message code="reto_confirm_title"/>',
+		    	style: "width: 450px",
+		    	content: confirmDialogContent
+		    });
+		    confirmDialog.show();
+		    return false;
+		}
+		
+		
+		function jsonTeamSearch(newPage)	{ 	
+			// The "xhrGet" method executing an HTTP GET
+		    dojo.xhrGet({
+		        // The URL to request
+		        url: "${retosUrl}",
+		        content: {
+		        	"page": newPage,
+		        	"size": 5 
+		    	},
+		        headers: { "Accept": "application/json" },
+		        handleAs: "json",
+		        form: "searchParamsForm",
+		        // The method that handles the request's successful result
+		        load: function(jsonData) {
+		        	//get the elements to modify
+		        	var pagination = dojo.byId("pagination");
+		        	var ul = dojo.byId("searchResultsList");
+		        	ul.innerHTML = '';
+		        	dojo.byId("searchResultsHeader").innerHTML = '<spring:message code="reto_search_json"/>';
+		        	
+		        	dojo.forEach(jsonData, function(equipo, i){
+		 				logoImg = dojo.byId("imgLogo" + equipo.nombre);
+						var li = dojo.create("li", {}, ul);
+						dojo.addClass(li, "resultsList");
+						var teamLink = dojo.create("a", {href: "${equiposGenericUrl}/" + equipo.id}, li, "first");
+						var imgLogo = dojo.create("img", { src: "${equiposGenericUrl}/logo/" + equipo.id,
+														   width: "40",
+														   height: "30",
+											 			   style: "vertical-align:bottom;margin-right:10px;"}, 
+									 			  teamLink, "only");
+						var teamLinkText = dojo.create("a", {innerHTML: equipo.nombre,
+													 		 href: teamLink.href}, 
+													 		teamLink, "after");
+						var retoLink = dojo.create("a", {href: "#",
+														 onclick: "return confirmDialogAfterSearch('" + equipo.nombre + "','" + equipo.id + "');",
+														 style: "float:right;padding-right:5px;"},
+												   teamLinkText, "after");
+						var imgReto = dojo.create("img", { src: "${imagesGenericUrl}/challenge_small.png",
+														   width: "40",
+														   height: "30",
+											 			   style: "border:solid 1px #250241;vertical-align:top"},
+									 			  retoLink, "only");
+		        	})
+		        	
+		        	//handle pagination
+		        	var pagina = parseInt(dojo.byId('page').value, 10);
+		        	setMaxPages();
+					var maxPaginas = parseInt(dojo.byId('maxPages').value, 10);
+					pagination.innerHTML = '';
+	        		//Set the new page and convert to int
+	        		dojo.byId('page').value = newPage;
+	        		pagina = parseInt(dojo.byId('page').value, 10);
+	        		
+	        		dojo.place(pagination, ul, "after");
+	        		
+	        		if (pagina != 1)	{
+	        			var buttonFirst = dojo.create("button", { onclick: "jsonTeamSearch(1);"}, pagination);
+	        			var imgFirst = dojo.create("img", {src: "${first_image_url}",
+	        											   alt: "${fn:escapeXml(first_label)}" }, buttonFirst, "only");
+	        		}
+					if (pagina &gt; 1)	{
+						var buttonPrev = dojo.create("button", { onclick: "jsonTeamSearch("+pagina+" - 1);",
+																 style: "margin-right:5px;"}, buttonFirst, "after");
+	        			var imgPrev = dojo.create("img", {src: "${previous_image_url}",
+	        											  alt: "${fn:escapeXml(previous_label)}" }, buttonPrev, "only");
+	        		}
+					if (buttonPrev != null)	{
+						var paginationText = dojo.create("span", { innerHTML: "Pagina "+newPage+" de "+maxPaginas},
+								buttonPrev, "after");	
+					} else	{
+						if (jsonData.length >0)	{
+							var paginationText = dojo.create("span", { innerHTML: "Pagina "+newPage+" de "+maxPaginas},
+									pagination);
+						} else	{
+							var paginationText = dojo.create("span", { innerHTML: '<spring:message code="reto_no_results" />'},
+									pagination);
+						}
+					}
+					
+					
+					if (maxPaginas &gt; pagina)	{
+						var buttonNext = dojo.create("button", { onclick: "jsonTeamSearch("+pagina+" + 1);",
+							 									 style: "margin-left:5px;"}, paginationText, "after");
+						var imgNext = dojo.create("img", {src: "${next_image_url}",
+					   									  alt: "${fn:escapeXml(next_label)}" }, buttonNext, "only");
+	        		}
+					
+					if (pagina != maxPaginas)	{
+						var buttonLast = dojo.create("button", { onclick: "jsonTeamSearch("+maxPaginas+");"}, buttonNext, "after");
+	        			var imgLast = dojo.create("img", {src: "${last_image_url}",
+	        											   alt: "${fn:escapeXml(last_label)}" }, buttonLast, "only");
+					}	        		
+		        },
+		        error: function() {
+		            alert('Eeeerror');
+		        }
+		    });
+		}		
+		
+		
+		function setMaxPages()	{ 	
+			// The "xhrGet" method executing an HTTP GET
+		    dojo.xhrGet({
+		        // The URL to request
+		        url: "${maxPagesUrl}",
+		        sync: true,
+		        content: {
+		        	"size": 5 
+		    	},
+		        headers: { "Accept": "application/json" },
+		        handleAs: "json",
+		        form: "searchParamsForm",
+		        // The method that handles the request's successful result
+		        load: function(jsonData) {
+		        		var maximo = JSON.parse(jsonData, true);
+		        		dojo.byId("maxPages").value = maximo;
+		        },
+		        error: function() {
+		            alert('Eeeerror');
+		        }
+		    });
+		}		
+	</script>
+    <!-- Confirmation dialog content (after json search)-->
+    <div id="confirm" style="display:none;">
+        <form action="" id="dialogForm" name="dialogForm">
+            <div style="float:right;margin:10px 30px 10px 30px;">
+                <input type="submit" value="${acceptLabel}"/>
+            </div>
+            <div style="float:left;margin:10px 30px 10px 30px;">
+                <input onclick="confirmDialog.hide();" type="button" value="${chickenLabel}"/>
+            </div>
+        </form>
+    </div>
+    <!-- Help dialog content -->
+    <div id="help" style="display:none;">
+        <ul>
+            <li>
+                <spring:message code="reto_legend_1" htmlEscape="false"/>
+            </li>
+            <li>
+                <spring:message code="reto_legend_2" htmlEscape="false"/>
+            </li>
+            <li>
+                <spring:message code="reto_legend_3" htmlEscape="false"/>
+            </li>
+            <li>
+                <spring:message code="reto_legend_4" htmlEscape="false"/>
+            </li>
+        </ul>
+        <div style="text-align:right">
+            <input onclick="helpDialog.hide();" type="button" value="${closeLabel}"/>
+        </div>
+    </div>
+    <spring:message code="reto_search_title" var="panelTitle"/>
+    <util:panel id="search0" title="${panelTitle}">
+        <form action="${retosUrl}" id="searchParamsForm" method="GET" name="searchParamsForm">
+            <div class="searchLabel">
+                <b>
+                    <spring:message code="label_com_danipereza_kandasmanager_domain_equipo_nombre"/> :</b>
+            </div>
+            <div class="searchInput">
+                <input name="nombre" type="text"/>
+            </div>
+            <br/>
+            <a href="javascript:helpDialog.show();" style="float:right;margin-right:100px;">
+                <span style="padding:10px 10px 10px 10px;color:#ffffff;line-height:20px;border:solid #bdbdbe 1px;background-color:#250241;">
+                    <spring:message code="global_help"/>
+                </span>
+            </a>
+            <br/>
+            <div class="searchLabel">
+                <b>
+                    <spring:message code="label_com_danipereza_kandasmanager_domain_equipo_localidad"/> :</b>
+            </div>
+            <div class="searchInput">
+                <input name="localidad" type="text"/>
+            </div>
+            <br/>
+            <br/>
+            <div class="searchLabel">
+                <b>
+                    <spring:message code="label_com_danipereza_kandasmanager_domain_equipo_sexo"/> :</b>
+            </div>
+            <div class="searchInput">
+                <select name="sexo">
+                    <option selected="selected" value=""/>
+                    <c:forEach items="${sexoes}" var="sexo">
+                        <option value="${sexo}">${sexo}</option>
+                    </c:forEach>
+                </select>
+            </div>
+            <br/>
+            <div style="float:right;margin-right:20px;clear:right;">
+                <input id="searchButton" onclick="jsonTeamSearch(1);" type="button" value="${searchLabel}"/>
+            </div>
+            <br/><br/>
+            <input name="equipoId" type="hidden" value="${equipo.id}"/>
+            <input id="page" name="page" type="hidden" value="${page}"/>
+            <input id="maxPages" name="maxPages" type="hidden" value="${maxPages}"/>
+        </form>
+    </util:panel>
+    <br/>
+    <c:if test="${not empty equipoSession}">
+        <spring:url value="/equipos/${equipoSession.id}" var="teamHomeUrl"/>
+        <p>
+            <a href="${teamHomeUrl}">
+                <spring:message arguments="${equipoSession.nombre}" code="equipo_homeUrl"/>
+            </a>
+        </p>
+    </c:if>
+    <br/>
+    <hr/>
+    <p id="searchResultsHeader">
+        <spring:message arguments="${equipoSession.deporte.nombre}" code="reto_search_default"/>:
+    </p>
+    <ul id="searchResultsList" style="list-style:none;">
+        <c:forEach items="${equipos}" var="equipoResult">
+            <spring:url value="/equipos/${equipoResult.id}" var="teamUrl"/>
+            <spring:url value="/equipos/logo/${equipoResult.id}" var="teamLogoUrl"/>
+            <spring:url value="/images/challenge_small.png" var="imgRetoUrl"/>
+            <spring:url value="/retos/email/${equipoResult.id}" var="mailUrl"/>
+            <spring:message arguments="${equipoResult.nombre}" code="reto_confirm_msg" htmlEscape="false" var="retoMsg"/>
+            <!-- Confirmation dialog content and script-->
+            <div id="confirm${equipoResult.id}" style="display:none;">
+                <div>${retoMsg}</div>
+                <form action="${mailUrl}" name="dialogForm">
+                    <div style="float:right;margin:10px 30px 10px 30px;">
+                        <input type="submit" value="${acceptLabel}"/>
+                    </div>
+                    <div style="float:left;margin:10px 30px 10px 30px;">
+                        <input onclick="confirmDialog.hide();" type="button" value="${chickenLabel}"/>
+                    </div>
+                </form>
+            </div>
+            <script>
+			function confirm${equipoResult.id}() {
+				var confirmDialogContent = dojo.byId("confirm${equipoResult.id}").innerHTML;
+	    	    confirmDialog = new dijit.Dialog({
+	    	    	title: '<spring:message code="reto_confirm_title"/>',
+	    	    	style: "width: 450px",
+	    	    	content: confirmDialogContent
+	    	    });
+	    	    confirmDialog.show();
+	    	    return false;
+			}
+    		</script>
+            <!-- End confirmation dialog content and script-->
+            <li class="resultsList">
+                <a href="${teamUrl}" style="margin-right:10px;">
+                    <img height="30" src="${teamLogoUrl}" style="vertical-align:bottom;" width="40"/>
+                </a>
+                <a href="${teamUrl}">${equipoResult.nombre}</a>
+                <a href="${mailUrl}" onclick="return confirm${equipoResult.id}();" style="float:right;padding-right:5px;">
+                    <img height="30px" src="${imgRetoUrl}" style="border:solid 1px #250241;vertical-align:center;" width="40px"/>
+                </a>
+            </li>
+        </c:forEach>
+    </ul>
+    
+    
+    <!--  PAGINATION -->
+    <div id="pagination" style="margin-left:25px;">
+        <c:if test="${page ne 1}">
+            <button onclick="jsonTeamSearch(1);">
+                <img alt="${fn:escapeXml(first_label)}" src="${first_image_url}"/>
+            </button>
+        </c:if>
+        <c:if test="${page gt 1}">
+            <button onclick="jsonTeamSearch(parseInt(dojo.byId('page').value, 10) - 1);" style="margin-right:5px;">
+                <img alt="${fn:escapeXml(previous_label)}" src="${previous_image_url}"/>
+            </button>
+        </c:if>
+        <c:choose>
+	        <c:when test="${fn:length(equipos) gt 0}">
+		        <span>
+		            <spring:message argumentSeparator="," arguments="${page},${maxPages}" code="list_page"/>
+		        </span>
+	        </c:when>
+	        <c:otherwise>
+	        	<span>
+		            <spring:message code="reto_no_results" />
+		        </span>
+	        </c:otherwise>
+        </c:choose>
+        <c:if test="${page lt maxPages}">
+            <button onclick="jsonTeamSearch(parseInt(dojo.byId('page').value, 10) + 1);" style="margin-left:5px;">
+                <img alt="${fn:escapeXml(next_label)}" src="${next_image_url}"/>
+            </button>
+        </c:if>
+        <c:if test="${page ne maxPages}">
+            <button onclick="jsonTeamSearch(${maxPages});">
+                <img alt="${fn:escapeXml(last_label)}" src="${last_image_url}"/>
+            </button>
+        </c:if>
+    </div>
+    <!--  END PAGINATION -->
+    
+    
+    <!-- Not rendered. Kept for roo round-tripping feature -->
+    <form:create id="fc_com_danipereza_kandasmanager_domain_Reto" modelAttribute="reto" path="/retos" render="false" z="user-managed">
+        <field:select field="retador" id="c_com_danipereza_kandasmanager_domain_Reto_retador" itemValue="id" items="${equipos}" path="/equipos" z="user-managed"/>
+        <field:select field="retado" id="c_com_danipereza_kandasmanager_domain_Reto_retado" itemValue="id" items="${equipos}" path="/equipos" z="user-managed"/>
+        <field:input field="maxPages" id="c_com_danipereza_kandasmanager_domain_Reto_maxPages" z="aksTczsoscLyejh7xNCB7xvFJ/w="/>
+        <field:datetime dateTimePattern="${reto_fecha_date_format}" field="fecha" id="c_com_danipereza_kandasmanager_domain_Reto_fecha" z="D8ZATJ6pqR1UM1juIMoaSglRO8Y="/>
+    </form:create>
+    <form:dependency dependencies="${dependencies}" id="d_com_danipereza_kandasmanager_domain_Reto" render="${not empty dependencies}" z="kJtNxTFrMrvFGJ05EOb+IETVxM4="/>
+</div>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:field="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:page="urn:jsptagdir:/WEB-INF/tags/form" xmlns:spring="http://www.springframework.org/tags" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    <page:show id="ps_com_danipereza_kandasmanager_domain_Simpatizante" object="${simpatizante}" path="/simpatizantes" z="user-managed">
+    	<field:display field="nombre" id="s_com_danipereza_kandasmanager_domain_Simpatizante_nombre" object="${simpatizante}" z="user-managed"/>
+        <field:display field="email" id="s_com_danipereza_kandasmanager_domain_Simpatizante_email" object="${simpatizante}" z="Y5jyI1suhSL42EyyRU6tW96MpHw="/>
+        <field:display field="nombre" id="s_com_danipereza_kandasmanager_domain_Simpatizante_equipo" object="${simpatizante.equipo}" z="user-managed"/>
+        <c:if test="${not empty equipoSession}">
+            <spring:url value="/equipos/${equipoSession.id}" var="teamHomeUrl"/>
+            <p>
+                <a href="${teamHomeUrl}">
+                    <spring:message arguments="${equipoSession.nombre}" code="equipo_homeUrl"/>
+                </a>
+            </p>
+        </c:if>
+        <field:display field="password" id="s_com_danipereza_kandasmanager_domain_Simpatizante_password" object="${simpatizante}" render="false" z="user-managed"/>
+    </page:show>
+</div>

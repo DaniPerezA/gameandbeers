@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:field="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:page="urn:jsptagdir:/WEB-INF/tags/form" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    <page:show id="ps_com_danipereza_kandasmanager_domain_Actividad" object="${actividad}" path="/actividades" z="L7Tuy160sn9aocP7qO83lKZ7D1Q=">
+        <field:display field="equipo" id="s_com_danipereza_kandasmanager_domain_Actividad_equipo" object="${actividad}" z="ZNYJo+pGGK16AZ3PQcO7H2veRro="/>
+        <field:display field="creador" id="s_com_danipereza_kandasmanager_domain_Actividad_creador" object="${actividad}" z="0qM52/Jyp2rblDqyZeB2GkjV8gM="/>
+        <field:display field="descripcion" id="s_com_danipereza_kandasmanager_domain_Actividad_descripcion" object="${actividad}" z="AP/1Yuy+xz5drJMD6y7UYFxcY1g="/>
+        <field:display date="true" dateTimePattern="${actividad_fecha_date_format}" field="fecha" id="s_com_danipereza_kandasmanager_domain_Actividad_fecha" object="${actividad}" z="L2FdWHfhGBw0BtDewoYgBozF9k0="/>
+        <field:display date="true" dateTimePattern="${actividad_hora_date_format}" field="hora" id="s_com_danipereza_kandasmanager_domain_Actividad_hora" object="${actividad}" z="6vukEqI5SZGsY2Ykf9rjLqRRnbE="/>
+    </page:show>
+</div>

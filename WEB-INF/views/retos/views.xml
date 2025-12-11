@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE tiles-definitions PUBLIC "-//Apache Software Foundation//DTD Tiles Configuration 2.1//EN" "http://tiles.apache.org/dtds/tiles-config_2_1.dtd">
+<tiles-definitions>
+    <definition extends="default" name="retos/list">
+        <put-attribute name="body" value="/WEB-INF/views/retos/list.jspx"/>
+    </definition>
+<definition extends="default" name="retos/show">
+        <put-attribute name="body" value="/WEB-INF/views/retos/show.jspx"/>
+    </definition>
+<definition extends="default" name="retos/create">
+        <put-attribute name="body" value="/WEB-INF/views/retos/create.jspx"/>
+    </definition>
+<definition extends="default" name="retos/update">
+        <put-attribute name="body" value="/WEB-INF/views/retos/update.jspx"/>
+    </definition>
+</tiles-definitions>

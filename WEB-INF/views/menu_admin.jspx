@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:menu="urn:jsptagdir:/WEB-INF/tags/menu" id="menu" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    <menu:menu id="_menu" z="nZaf43BjUg1iM0v70HJVEsXDopc=">
+        <menu:category id="c_simpatizante" z="iGTESBT4R8/tw4DtNcucGnr+hhA=">
+            <menu:item id="i_simpatizante_new" messageCode="global_menu_new" url="/simpatizantes?form" z="E2y5Sbk6Z8vxbrawOXxDTTQTAuY="/>
+            <menu:item id="i_simpatizante_list" messageCode="global_menu_list" url="/simpatizantes?page=1&amp;size=${empty param.size ? 10 : param.size}" z="tUce18ntWXqskrk59CbbuoRjRiY="/>
+        </menu:category>
+        <menu:category id="c_deporte" z="KaIq/SFirupo5yagsAqOlC5oTZQ=">
+            <menu:item id="i_deporte_new" messageCode="global_menu_new" url="/deportes?form" z="TveKVTJbhzAjVL8GLVCk4U8hAsE="/>
+            <menu:item id="i_deporte_list" messageCode="global_menu_list" url="/deportes?page=1&amp;size=${empty param.size ? 10 : param.size}" z="xV+43QTV/pQ9uxIMv4XlxhfckW8="/>
+        </menu:category>
+        <menu:category id="c_temporada" z="pZ6j/t37iZ5oRbaLAoV/6Atjcac=">
+            <menu:item id="i_temporada_new" messageCode="global_menu_new" url="/temporadas?form" z="y6xmiEGIzF64/zO+fS1/j1pe6Ws="/>
+            <menu:item id="i_temporada_list" messageCode="global_menu_list" url="/temporadas?page=1&amp;size=${empty param.size ? 10 : param.size}" z="m8KAHQ+lCRyGM9RX/7NtLz4QfuE="/>
+        </menu:category>
+        <menu:category id="c_noticia" z="HtdhcoPLP2rZ66c8dqpYaGIttPk=">
+            <menu:item id="i_noticia_new" messageCode="global_menu_new" url="/noticias?form" z="u0na5ALXfKdTZquHBebBOH2pXjU="/>
+            <menu:item id="i_noticia_list" messageCode="global_menu_list" url="/noticias?page=1&amp;size=${empty param.size ? 10 : param.size}" z="Kiv55lsgOSI4dVEHVM8UNAg5Ho4="/>
+        </menu:category>
+        <menu:category id="c_jugador" z="9DpPm6uw05uI7f7futD7J6LUbqg=">
+            <menu:item id="i_jugador_new" messageCode="global_menu_new" url="/jugadores?form" z="user-managed"/>
+            <menu:item id="i_jugador_list" messageCode="global_menu_list" url="/jugadores?page=1&amp;size=${empty param.size ? 10 : param.size}" z="user-managed"/>
+        </menu:category>
+        <menu:category id="c_color" z="0SMMDBBRxlb3qc4UcZUiEPSXY0s=">
+            <menu:item id="i_color_new" messageCode="global_menu_new" url="/colores?form" z="user-managed"/>
+            <menu:item id="i_color_list" messageCode="global_menu_list" url="/colores?page=1&amp;size=${empty param.size ? 10 : param.size}" z="user-managed"/>
+        </menu:category>
+        <menu:category id="c_calendario" z="NdlHnhnDVgG/soSA7gb7u9a31RU=">
+            <menu:item id="i_calendario_new" messageCode="global_menu_new" url="/calendarios?form" z="B0Ik++ABBFv8jO3ZJXDEUm+Lag4="/>
+            <menu:item id="i_calendario_list" messageCode="global_menu_list" url="/calendarios?page=1&amp;size=${empty param.size ? 10 : param.size}" z="UvhHX7kQew+RdLd1wQnfBhekOXI="/>
+        </menu:category>
+        <menu:category id="c_pais" z="m54q1eFKeKDwYcDvxEntiIDT43U=">
+            <menu:item id="i_pais_new" messageCode="global_menu_new" url="/paises?form" z="bxvSTbzPY9x835FOZxoi93U9Jq8="/>
+            <menu:item id="i_pais_list" messageCode="global_menu_list" url="/paises?page=1&amp;size=${empty param.size ? 10 : param.size}" z="1OgKfCE2gL1Zr2wu11L9WCy3dB0="/>
+        </menu:category>
+        <menu:category id="c_equipo" z="MW6b0dyj2ozO9yp3D621gV1cR2Q=">
+            <menu:item id="i_equipo_new" messageCode="global_menu_new" url="/equipos?form" z="user-managed"/>
+            <menu:item id="i_equipo_list" messageCode="global_menu_list" url="/equipos?page=1&amp;size=${empty param.size ? 10 : param.size}" z="user-managed"/>
+        </menu:category>
+        <menu:category id="c_actividad" z="loMe0s8Vrpmb/G7jNdtQAxILBYI=">
+            <menu:item id="i_actividad_new" messageCode="global_menu_new" url="/actividades?form" z="user-managed"/>
+            <menu:item id="i_actividad_list" messageCode="global_menu_list" url="/actividades?page=1&amp;size=${empty param.size ? 10 : param.size}" z="user-managed"/>
+        </menu:category>
+        <menu:category id="c_reto" z="9dKPL14tcpJEgoRzDfgfbHwyr5Q=">
+            <menu:item id="i_reto_new" messageCode="global_menu_new" url="/retos?form" z="user-managed"/>
+            <menu:item id="i_reto_list" messageCode="global_menu_list" url="/retos?page=1&amp;size=${empty param.size ? 10 : param.size}" z="user-managed"/>
+        </menu:category>
+        <menu:category id="c_tipopartido" z="JXxDWRt6MJkcWD/nFAURHFSgaCo=">
+            <menu:item id="i_tipopartido_new" messageCode="global_menu_new" url="/tipopartidos?form" z="user-managed"/>
+            <menu:item id="i_tipopartido_list" messageCode="global_menu_list" url="/tipopartidos?page=1&amp;size=${empty param.size ? 10 : param.size}" z="user-managed"/>
+        </menu:category>
+        <menu:category id="c_categoria" z="XLnDEGJehr8l3YDLxVdbfHBP/oo=">
+            <menu:item id="i_categoria_new" messageCode="global_menu_new" url="/categorias?form" z="NYUpuLrfC7kdwPOtEghuKRyaHNA="/>
+            <menu:item id="i_categoria_list" messageCode="global_menu_list" url="/categorias?page=1&amp;size=${empty param.size ? 10 : param.size}" z="eydey0ZEQOKp1zkf+5SxUGiZeC8="/>
+        </menu:category>
+    </menu:menu>
+</div>

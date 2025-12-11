@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:field="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:page="urn:jsptagdir:/WEB-INF/tags/form" xmlns:spring="http://www.springframework.org/tags" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+   
+    <page:show id="ps_com_danipereza_kandasmanager_domain_Partido" object="${partido}" path="/partidos" z="user-managed">
+        <field:display field="torneo" id="s_com_danipereza_kandasmanager_domain_Partido_torneo" object="${partido}" z="user-managed"/>
+        <field:display field="rival" id="s_com_danipereza_kandasmanager_domain_Partido_rival" object="${partido}" z="user-managed"/>
+        <!-- insert images instead of literal booleans -->
+        <div id="_s_com_danipereza_kandasmanager_domain_Partido_enCasa_id">
+            <label for="_enCasa_id">
+                <spring:message code="label_com_danipereza_kandasmanager_domain_partido_localvisitante"/> : 
+            </label>
+            <c:choose>
+                <c:when test="${partido.enCasa}">
+                    <spring:message code="partido_local" var="enCasa"/>
+                </c:when>
+                <c:when test="${!partido.enCasa}">
+                    <spring:message code="partido_visitante" var="enCasa"/>
+                </c:when>
+            </c:choose>
+            <div id="_s_com_danipereza_kandasmanager_domain_Partido_enCasa_enCasa_id" class="box">
+            	<c:out value="${enCasa}" />
+            </div>
+        </div>
+        <br/>
+        <field:display date="true" dateTimePattern="${partido_fecha_date_format}" field="fecha" id="s_com_danipereza_kandasmanager_domain_Partido_fecha" object="${partido}" z="user-managed"/>
+        <field:display date="true" dateTimePattern="${partido_hora_date_format}" field="hora" id="s_com_danipereza_kandasmanager_domain_Partido_hora" object="${partido}" z="user-managed"/>
+        <field:display field="lugar" id="s_com_danipereza_kandasmanager_domain_Partido_lugar" object="${partido}" z="user-managed"/>
+        <field:display field="tipo" id="s_com_danipereza_kandasmanager_domain_Partido_tipo" object="${partido}" z="user-managed"/>
+        <field:display field="resultado" id="s_com_danipereza_kandasmanager_domain_Partido_resultado" object="${partido}" z="user-managed"/>
+        <!-- Not rendered fields -->
+        <field:display field="equipo" id="s_com_danipereza_kandasmanager_domain_Partido_equipo" object="${partido}" render="false" z="user-managed"/>
+        <field:display field="enCasa" id="s_com_danipereza_kandasmanager_domain_Partido_enCasa" object="${partido}" render="false" z="user-managed"/>
+    </page:show>
+    <br/>
+	<c:if test="${not empty equipoSession}" >
+		<spring:url value="/equipos/${equipoSession.id}" var="teamHomeUrl"/>        
+       <p>
+       	<a href="${teamHomeUrl}"><spring:message code="equipo_homeUrl" arguments="${equipoSession.nombre}" /></a>
+       </p>
+    </c:if>
+    <br/>
+</div>

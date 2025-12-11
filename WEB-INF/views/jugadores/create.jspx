@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<div xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:field="urn:jsptagdir:/WEB-INF/tags/form/fields" xmlns:form="urn:jsptagdir:/WEB-INF/tags/form" xmlns:jsp="http://java.sun.com/JSP/Page" xmlns:spring="http://www.springframework.org/tags" version="2.0">
+    <jsp:directive.page contentType="text/html;charset=UTF-8"/>
+    <jsp:output omit-xml-declaration="yes"/>
+    <form:create id="fc_com_danipereza_kandasmanager_domain_Jugador" modelAttribute="jugadorFoto" multipart="true" path="/jugadores" z="user-managed">
+    	
+    	<p>
+            <span style="color:#648C1D;"><spring:message code="register_equipo_required_data" htmlEscape="false"/></span>
+        </p>
+        <!-- Required data -->
+        <div style="border:1px solid #648C1D;margin-bottom:15px;padding-top:15px;">
+	        <c:if test="${usuarioSession.tipoUsuario eq 'ADMINISTRADOR'}">
+	            <field:select field="equipo" id="c_com_danipereza_kandasmanager_domain_Jugador_equipo" itemLabel="nombre" itemValue="id" items="${equipos}" path="/equipos" z="user-managed"/>
+	        </c:if>
+	        <field:input field="email" id="c_com_danipereza_kandasmanager_domain_Jugador_email" required="true" validationRegex="^([0-9a-zA-Z]([-.\\w]*[0-9a-zA-Z])*@([0-9a-zA-Z][-\\w]*[0-9a-zA-Z]\\.)+[a-zA-Z]{2,5})" z="user-managed"/>
+	        <div style="display:none;">
+	            <field:input field="password" type="password" id="c_com_danipereza_kandasmanager_domain_Jugador_password" required="false" z="user-managed"/>
+	        </div>
+			<field:input field="mote" id="c_com_danipereza_kandasmanager_domain_Jugador_mote" required="true" z="user-managed"/>        
+        </div>
+        <p>
+            <spring:message code="register_equipo_not_required_data" htmlEscape="false"/>
+        </p>
+        <!-- Not required data -->
+        <div style="border:1px solid #000;margin-bottom:15px;padding-top:15px;">
+	        <field:input field="foto" id="c_com_danipereza_kandasmanager_domain_Jugador_foto" type="file" z="user-managed"/>
+	        <field:input field="nombre" id="c_com_danipereza_kandasmanager_domain_Jugador_nombre" z="user-managed"/>
+	        <field:input field="apellidos" id="c_com_danipereza_kandasmanager_domain_Jugador_apellidos" z="user-managed"/>
+	        <field:input field="dorsal" id="c_com_danipereza_kandasmanager_domain_Jugador_dorsal" validationMessageCode="field_invalid_integer" z="user-managed"/>
+	        <field:input field="posicion" id="c_com_danipereza_kandasmanager_domain_Jugador_posicion" z="user-managed"/>
+	        <field:input field="superpoder" id="c_com_danipereza_kandasmanager_domain_Jugador_superpoder" z="user-managed"/>
+	        <field:checkbox field="hoja" id="c_com_danipereza_kandasmanager_domain_Jugador_hoja" z="user-managed"/>
+	        <field:checkbox field="asisto" id="c_com_danipereza_kandasmanager_domain_Jugador_asisto" z="user-managed"/>
+	        <field:checkbox field="lesionado" id="c_com_danipereza_kandasmanager_domain_Jugador_lesionado" z="user-managed"/>
+        </div>
+        
+        <!-- Not rendered fields -->
+        <field:checkbox field="delegado" id="c_com_danipereza_kandasmanager_domain_Jugador_delegado" render="false" z="user-managed"/>
+        <field:input field="fotoPath" id="c_com_danipereza_kandasmanager_domain_Jugador_fotoPath" render="false" z="user-managed"/>
+        <field:simple field="actividads" id="c_com_danipereza_kandasmanager_domain_Jugador_actividads" messageCode="entity_reference_not_managed" messageCodeAttribute="Actividad" render="false" z="user-managed"/>
+        <field:simple field="noticias" id="c_com_danipereza_kandasmanager_domain_Jugador_noticias" messageCode="entity_reference_not_managed" messageCodeAttribute="Noticia" render="false" z="user-managed"/>
+    </form:create>
+    <form:dependency dependencies="${dependencies}" id="d_com_danipereza_kandasmanager_domain_Jugador" render="${not empty dependencies}" z="user-managed"/>
+    <br/>
+	<c:if test="${not empty equipoSession}" >
+		<spring:url value="/equipos/${equipoSession.id}" var="teamHomeUrl"/>        
+       <p>
+       	<a href="${teamHomeUrl}"><spring:message code="equipo_homeUrl" arguments="${equipoSession.nombre}" /></a>
+       </p>
+    </c:if>
+</div>

@@ -1,0 +1,36 @@
+<html>
+
+<body>
+
+<h4>Se acerca el siguiente partido...</h4>
+
+Hola ${user},
+<p>
+Te va quedando menos para escaquearte. Mientras te piensas una excusa, tus compañeros cuentan contigo para el siguiente partido:
+</p>
+<p>
+<hr/>
+Próximo partido:&nbsp; 
+#if( $enCasa )
+   <b>$nombreEquipo</b> vs $nombreRival
+#else
+   $nombreRival vs <b>$nombreEquipo</b>	
+#end	
+</p>
+<p>Fecha: $fecha</p>
+<p>Hora: $hora</p>
+<p>Lugar: $lugar</p>
+<p><hr/></p>
+<p>Este partido lo podrás encontrar dentro del <b>torneo ${torneo}</b>, y podrás apuntar el resultado del mismo una vez jugado.</p>
+<p>Recuerda avisar a tus compañeros si <b>asistes</b> al partido (en el <b>bot&oacute;n</b> debajo del logo de tu equipo o editando los <b>datos de tu usuario</b>).</p>
+#if( $lesionado )
+	<p>Esperamos que te recuperes pronto de tu lesión, sobre todo si te impide ir a las birras del tercer tiempo.</p>
+#else
+	<p>Esperamos que hagas un partidazo (o por lo menos no te hagas daño) y te sienten bien las cervezas de después. ¡Mucha suerte!</p>
+#end 
+<p>
+<a href="http://www.gameandbeers.com">gameandbeers</a>
+</p>
+</body>
+
+</html>

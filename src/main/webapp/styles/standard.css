@@ -1,0 +1,711 @@
+/* main elements */
+
+@font-face {
+    font-family: "Spatha Sans";
+    src: url("../fonts/spathasans.ttf");
+}
+
+html {
+	background: #fca600 url("../images/background.jpg") repeat-x;
+}
+
+body,div,td {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #666;
+}
+
+body {
+	background: url("../images/siluetas.png") no-repeat 50% 120px;
+	text-align: center;
+}
+
+#header {
+	margin-bottom: 5px;
+}
+
+#wrapper {
+	width:800px;
+	min-width: 800px;
+	max-width: 800px;
+	margin-right: auto;
+	margin-left: auto;
+	margin-bottom: 40px;
+	background-color: #fff;
+
+	/* fix max-width incompatibility in IE6 */
+	width:expression(document.body.clientWidth > 800? "800px": "auto" );
+	
+	overflow:hidden;
+	display:block;
+}
+
+/* header and footer elements */
+
+#main {
+	overflow:hidden;
+	display:box;
+	padding-left:5px;
+	padding-right:5px;
+}
+
+#menu {
+	background: #eee;
+	position:relative;
+	float:left;  	
+	left:0px;
+	width:220px;
+	margin-right:5px;
+	margin-left:10px;
+	margin-bottom:30px;
+	display:block;
+}
+
+#menu ul{
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+#menu ul li{
+	padding: 0px;
+}
+
+
+#menu a, #menu h2 {
+	display: block;
+	margin: 0;
+	padding: 2px 6px;
+	color:#FFFFFF;
+}
+
+#menu h2 {
+	color: #fff;
+	background: #250241;
+	text-transform: uppercase;
+	font-weight: 400;
+	font-size: 13px;
+	padding-left: 0px;
+	font-family: "Spatha Sans";
+	letter-spacing: 0.15em;
+}
+
+#menu h2 img {
+	padding-left: 2px;
+	padding-right: 5px;
+}
+
+#menu a {
+	color: #666666;
+	background: #efefef;
+	text-decoration: none;
+	padding: 2px 12px;
+}
+
+#menu a:hover {
+	color: #250241;
+	background: #fff;
+}
+
+#footer {
+	background:#fff;
+	border:none;
+	margin-bottom:40px;
+	padding-bottom:25px;
+	margin-top:10px;
+	border-top:1px solid #999999;
+	padding-left:15px;
+	clear: both;
+}
+
+#footer .new {
+	float:left;
+}
+
+#footer a:link {color: #250241;}
+
+.quicklinks {
+	clear:both; 
+	padding-bottom: 15px
+}
+.quicklinks span {
+	float: right;
+}
+
+table.navigation {
+	border: 0px;
+}
+
+label {
+	width:120px;
+	float:left;
+	margin-left: 5px;
+	margin-top: 0px;
+	font-weight: bold;
+}
+
+input {
+	height:20px;
+}
+
+input, textarea, select {
+	border:1px solid #B3B3B3;
+}
+
+input.image {
+	border: none;
+	height: auto;
+	vertical-align: middle;
+}
+
+submit {
+	height:25px;
+}
+
+.submit {
+	text-align: right;
+	margin-right: 50px;
+}
+
+div {
+	text-align: left;
+}
+
+div .box {
+	display:block;
+	margin-left:105px;
+}
+
+/* menu elements*/
+
+a.menu, a.menu:link, a.menu:visited {display:block; width:150px; height:25px;} 
+	
+/* text styles */
+
+h1,h2,h3 {
+	font-family: Helvetica, sans-serif;
+	color: #250241;
+}
+
+h1 {
+	font-size: 20px;
+	line-height: 26px;
+}
+
+h2 {
+	font-size: 18px;
+	line-height: 20px;
+}
+
+h3 {
+	font-size: 15px;
+	line-height: 21px;
+}
+
+h4 {
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.errors {
+	color: red;
+	font-weight: bold;
+	display: block;
+	margin-left: 105px;
+}
+
+a {
+	text-decoration: underline;
+	font-size: 12px;
+}
+
+a img {
+	border: 0 none;
+	vertical-align: middle;
+}
+
+tr:nth-child(odd) {
+	background-color: #FFFFFF;
+}
+
+tr:nth-child(even) {
+	background-color: #EFEFEF;
+}
+
+a:link {
+	color: #250241;
+}
+
+a:hover {
+	color: #250241;
+}
+
+a:active {
+	color: #250241;
+}
+
+a:visited {
+	color: #250241;
+}
+
+li {
+	padding-top: 5px;
+	text-align: left;
+}
+
+ul li {
+	margin:0 0 0.25em 0;
+	padding:0;
+}
+/* table elements */
+
+table {
+	background: #EEEEEE;
+	margin: 2px 0 0 0;
+	border: 1px solid #BBBBBB;
+	border-collapse: collapse;
+	width: 100%
+}
+
+table table {
+	margin: -5px 0;
+	border: 0px solid #e0e7d3;
+	width: 100%;
+}
+
+table td,table th {
+	padding: 2px;
+	border: 1px solid #CCCCCC;
+}
+
+table td form {
+	text-align:center;
+	vertical-align: middle;
+	margin: 0px;
+}
+
+table th {
+	font-size: 0.9em;
+	text-align: left;
+	font-weight: bold;
+	color: #FFF;
+	background: #999;
+}
+
+table thead {
+	font-weight: bold;
+	font-style: italic;
+	background-color: #BBBBBB;
+}
+
+table a:link {color: #250241;}
+
+.utilbox {width: 18px;}
+
+caption {
+	caption-side: top;
+	width: auto;
+	text-align: left;
+	font-size: 12px;
+	color: #848f73;
+	padding-bottom: 4px;
+}
+
+fieldset {
+	background: #e0e7d3;
+	padding: 8px;
+	padding-bottom: 22px;
+	border: none;
+	width: 560px;
+}
+
+fieldset label {
+	width: 70px;
+	float: left;
+	margin-top: 1.7em;
+	margin-left: 20px;
+}
+
+fieldset textfield {
+	margin: 3px;
+	height: 20px;
+	background: #e0e7d3;
+}
+
+fieldset textarea {
+	margin: 3px;
+	height: 165px;
+	background: #e0e7d3;
+}
+
+fieldset input {
+	margin: 3px;
+	height: 20px;
+	background: #e0e7d3;
+}
+
+fieldset table {
+	width: 100%;
+}
+
+fieldset th {
+	padding-left: 25px;
+}
+
+.table-buttons {
+	background-color:#fff;
+	border:none;
+}
+
+.table-buttons td {
+	border:none;
+}
+
+.submit input, #searchButton, #altaButton {
+	border: 1px solid #bdbdbe;
+	background-color: #250241;
+	color:#ffffff;
+	padding:2px 7px;
+	font-size:12px;
+	text-transform:uppercase;
+	font-weight:bold;
+	height:24px;
+	cursor: pointer;
+}
+
+.updated {
+	background:#ecf1e5;
+	font-size:11px;
+	margin-left:2px;
+	border:4px solid #ecf1e5;
+}
+
+.updated td {
+	padding:2px 8px;
+	font-size:11px;
+	color:#888888;
+}
+
+.dijitArrowButton {
+	height: 20px;
+}
+
+.dijitTextArea{
+	min-height:5.5em !important;
+	max-height:22em !important;
+	overflow-y: auto !important;
+	max-width: 400px;
+}
+
+.RichTextEditable{
+	min-height:18em !important;
+	max-height:18em !important;
+}
+
+.flag {
+	height: 16px;
+	width: 16px;
+}
+
+.dijitTitlePane {
+	width: 99%;
+	margin-left: 4px;
+}
+
+.dijitTitlePaneTextNode {
+	margin-left: 4px;
+    margin-right: 4px;
+    font-size: 14px;
+	font-weight: bold;
+}
+
+.reto {
+	float:right;
+	margin-right:30px;
+	text-align:center;
+}
+
+.reto span {
+	font-weight: bold;
+}
+
+
+	
+/*
+*****************************************
+*** Custom individual element styling ***
+*****************************************
+*/
+
+/* Preserve whitespace in news body text */
+#_s_com_danipereza_kandasmanager_domain_Noticia_cuerpo_cuerpo_id	{
+	white-space: pre;
+}
+
+div#widget__dorsal_id {
+    width: 30px;
+}
+
+div#widget__foto_id {
+    width: 275px;
+}
+
+div#widget__logo_id {
+    width: 275px;
+}
+
+div#widget__subject_id {
+    width: 75%;
+}
+
+div#widget__titulo_id {
+    width: 75%;
+}
+
+.centerText {
+	text-align: center;
+}
+
+.centerText img {
+	margin-right: 2px;
+}
+
+textarea#cuerpo_noticia {
+	border:none;
+	background-color:#eee;
+	padding: 5px 5px 5px 5px;
+}
+
+#leyenda {
+	margin-top: 15px;
+}
+
+#leyenda img {
+	margin-right: 10px;
+}
+
+#leyenda ul {
+	list-style: none;
+	padding-left: 15px;
+}
+
+div#radioButtons ul {
+	list-style: none;
+	display:inline-block;
+	padding-left:0px;
+}
+
+div#radioButtons ul li {
+	float: left;
+	margin-right: 25px;
+}
+
+div#nextGame {
+	border:solid 1px #250241;
+	padding:5px 10px 5px 10px; 
+	width:95%;
+}
+
+div.searchLabel	{
+	width:120px;
+	float:left;
+	margin-top:5px;	
+}
+
+div.searchInput	{
+	width:200px;
+	display:inline;
+}
+
+.resultsList {
+	background-color: #ededed;
+	border: solid #666666 1px;
+	padding-left: 10px;
+	padding-top: 2px;
+	padding-bottom: 2px;
+	width: 55%;
+	margin-bottom: 5px;
+}
+
+#passwordChange {
+	background-color: #ededed;
+}
+
+#attendanceBtn {
+	background-color: #250241;
+	border: solid 1px #bdbdbe; 
+	height: 35px;
+	color: #ffffff;
+	font-weight: bold;
+	font-size: 14px;
+	margin-top: 10px;
+	cursor: pointer;
+}
+
+
+/* HOME PAGE */
+
+#altaButton {
+	border-image: 1px solid #bdbdbe;
+	background-color: #df8d2e;
+	color:#ffffff;
+	padding:2px 7px;
+	font-size:12px;
+	font-family: "Spatha Sans";
+	text-transform:uppercase;
+	font-weight:bold;
+	height:24px;
+}
+
+#welcome_text {
+	font-size: 20px;
+	line-height: 21px;
+	font-family: "Spatha Sans";	
+	text-transform:uppercase;
+}
+
+
+.separator {
+	background:url("../images/separador.png") repeat-x top left;
+	border: 0;
+	margin-left:5px;
+	margin-right:5px;
+	height:3px;
+}
+
+
+#form_login_container {
+	width:97%;
+	height:55px;
+	margin-left:5px;
+}
+
+#social {
+	float:left;
+	margin-top: 15px;
+}
+
+#social a{
+	border-right: 3px solid #bdbdbe;
+	height: 22px;
+	width: 22px;
+	display: inline-block;
+	target: _blank;
+	padding-right: 10px;
+	padding-left: 10px;
+	
+}
+
+#twitter{
+	background:url("../images/twitter.png") no-repeat center;
+	text-indent: -9999px;
+}
+
+#facebook{
+	background:url("../images/facebook.png") no-repeat center;
+	text-indent: -9999px;
+}
+
+a#twitter:hover {
+    background:url("../images/twitter_over.png") no-repeat center;
+}
+
+a#facebook:hover {
+    background:url("../images/facebook_over.png") no-repeat center;
+}
+
+#form_login_id {
+	height:30px;
+	margin-left:5px;
+	margin-top:8px;
+	padding-bottom:5px;
+	float:right;
+}
+
+.errors_home {
+	float:right;
+	color:red;
+	font-weight:bold;
+}
+
+.login_input {
+	float:left;
+	margin-right:10px;
+	margin-top:8px;
+}
+
+#form_login_id label {
+	width:67px;
+	margin-left:5px;
+	padding-top: 5px;
+	font-family: "Spatha Sans";
+	font-size: 13px;
+}
+
+#fc_com_danipereza_kandasmanager_domain_Usuario_submit {
+	float:left;
+	margin-left: 15px;
+	margin-right:5px;
+}
+
+.submit #proceed {
+	height: 35px;
+	font-family: "Spatha Sans";
+}
+
+#welcome_div {
+	width:250px;
+	float:right;
+	padding-left:10px;
+	font-size: 14px;
+}
+
+#top_elements_container {
+	margin-left: 5px;
+	height:320px;
+	margin-top: 10px;
+}
+
+#bottom_elements_container {
+	margin-left: 5px;
+	height:350px;
+}
+
+.element_wrapper {
+	width:33%;
+	float:left;
+	text-align: center;
+	margin-top:15px;
+}
+
+.element_wrapper h2 {
+	font-family: "Spatha Sans";
+	font-size: 22px;
+	font-color: #250241;
+}
+
+.bottom_elements_text {
+	text-align: left;
+	margin-left: 25px;
+}
+
+.rotator {
+    height:315px;
+    width:65%;
+    float:left;
+    margin-left:5px;
+    overflow:hidden;
+}
+
+.pane {
+    width:99%;
+    height:315px;
+    overflow:hidden;
+}
+
+#contacto {
+	float:left;
+	width:180px;
+	margin-left:300px;
+	margin-top:25px;
+}
